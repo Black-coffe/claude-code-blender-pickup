@@ -1,0 +1,120 @@
+{
+ "judge": "opus",
+ "model": "claude-opus-5-5",
+ "id": "49zyxr",
+ "seconds": 3.9,
+ "cost_usd": 0.0318316,
+ "reply": {
+  "duration_api_ms": 2833,
+  "stop_reason": "end_turn",
+  "session_id": "b0277887-5860-4400-905d-75c766f0cd7a",
+  "total_cost_usd": 0.0318316,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3270,
+   "cache_read_input_tokens": 6578,
+   "output_tokens": 217,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3270,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 142,
+     "cache_read_input_tokens": 3846,
+     "cache_creation_input_tokens": 2156,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2156
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 4,
+    "outputTokens": 217,
+    "cacheReadInputTokens": 6578,
+    "cacheCreationInputTokens": 3270,
+    "webSearchRequests": 0,
+    "costUSD": 0.0318316,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3270,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"49zyxr\", \"scores\": {\"up_close\": 2, \"silhouette\": 4, \"materials\": 2, \"damage\": 2, \"game_ready\": 3}, \"weakest\": \"Very low-poly blockout. It has flat untextured colours and opaque glass with no cabin behind it. There are no door lines, handles or tyre tread. The wheels are faceted and the cab is oddly placed and has no visible bed.\"}",
+  "ttft_ms": 1080,
+  "type": "result",
+  "duration_ms": 3019,
+  "uuid": "dc645972-4de1-4115-8a74-005ee04191a2",
+  "ttft_stream_ms": 685,
+  "time_to_request_ms": 172,
+  "first_content_frame_ms": 685,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 2,
+   "silhouette": 4,
+   "materials": 2,
+   "damage": 2,
+   "game_ready": 3
+  },
+  "weakest": "Very low-poly blockout. It has flat untextured colours and opaque glass with no cabin behind it. There are no door lines, handles or tyre tread. The wheels are faceted and the cab is oddly placed and has no visible bed."
+ }
+}

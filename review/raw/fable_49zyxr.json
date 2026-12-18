@@ -1,0 +1,120 @@
+{
+ "judge": "fable",
+ "model": "claude-fable-5-2",
+ "id": "49zyxr",
+ "seconds": 4.4,
+ "cost_usd": 0.0630188,
+ "reply": {
+  "duration_api_ms": 3104,
+  "stop_reason": "end_turn",
+  "session_id": "6169cb7c-f55a-4cb9-9fa7-d3d349e859c7",
+  "total_cost_usd": 0.0630188,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3268,
+   "cache_read_input_tokens": 9294,
+   "output_tokens": 221,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3268,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 146,
+     "cache_read_input_tokens": 5204,
+     "cache_creation_input_tokens": 2154,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2154
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-fable-5-2": {
+    "inputTokens": 4,
+    "outputTokens": 221,
+    "cacheReadInputTokens": 9294,
+    "cacheCreationInputTokens": 3268,
+    "webSearchRequests": 0,
+    "costUSD": 0.0630188,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3268,
+    "canonicalModel": "claude-fable-5-2",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"49zyxr\", \"scores\": {\"up_close\": 2, \"silhouette\": 4, \"materials\": 2, \"damage\": 2, \"game_ready\": 3}, \"weakest\": \"Flat-colour blockout with no functional detail: no door seams, handles, tyre tread or panel lines, opaque glass with no cabin behind it, and a tiny pyramid cab on a low, toy-like body that does not read as a 4x4.\"}",
+  "ttft_ms": 1259,
+  "type": "result",
+  "duration_ms": 3472,
+  "uuid": "a3c9ebf8-4e26-4bfb-bd2a-679254d5e97f",
+  "ttft_stream_ms": 816,
+  "time_to_request_ms": 345,
+  "first_content_frame_ms": 816,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 2,
+   "silhouette": 4,
+   "materials": 2,
+   "damage": 2,
+   "game_ready": 3
+  },
+  "weakest": "Flat-colour blockout with no functional detail: no door seams, handles, tyre tread or panel lines, opaque glass with no cabin behind it, and a tiny pyramid cab on a low, toy-like body that does not read as a 4x4."
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "judge": "opus",
+ "model": "claude-opus-5-5",
+ "id": "3nzj3c",
+ "seconds": 6.6,
+ "cost_usd": 0.036152199999999995,
+ "reply": {
+  "duration_api_ms": 5712,
+  "stop_reason": "end_turn",
+  "session_id": "36783c3c-354c-4f88-b17f-42d57a55b9eb",
+  "total_cost_usd": 0.036152199999999995,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3275,
+   "cache_read_input_tokens": 6581,
+   "output_tokens": 431,
+   "output_tokens_details": {
+    "thinking_tokens": 200
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3275,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 354,
+     "cache_read_input_tokens": 3849,
+     "cache_creation_input_tokens": 2158,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2158
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 4,
+    "outputTokens": 431,
+    "cacheReadInputTokens": 6581,
+    "cacheCreationInputTokens": 3275,
+    "webSearchRequests": 0,
+    "costUSD": 0.036152199999999995,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 200,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3275,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"3nzj3c\", \"scores\": {\"up_close\": 5, \"silhouette\": 5, \"materials\": 5, \"damage\": 4, \"game_ready\": 5}, \"weakest\": \"Damage looks painted on rather than modelled: the bullet holes are flat dark decals on panels that don't deform, and the glass cracks are uniform line overlays. The blocky bed also has no rear wheel arch, so the rear tyre just sits under a flat panel.\"}",
+  "ttft_ms": 1216,
+  "type": "result",
+  "duration_ms": 5902,
+  "uuid": "52dced2b-a13b-4fbe-9de4-dc30079c4004",
+  "ttft_stream_ms": 818,
+  "time_to_request_ms": 172,
+  "first_content_frame_ms": 818,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 5,
+   "silhouette": 5,
+   "materials": 5,
+   "damage": 4,
+   "game_ready": 5
+  },
+  "weakest": "Damage looks painted on rather than modelled: the bullet holes are flat dark decals on panels that don't deform, and the glass cracks are uniform line overlays. The blocky bed also has no rear wheel arch, so the rear tyre just sits under a flat panel."
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "judge": "fable",
+ "model": "claude-fable-5-2",
+ "id": "rgq4rb",
+ "seconds": 4.1,
+ "cost_usd": 0.06290760000000001,
+ "reply": {
+  "duration_api_ms": 3029,
+  "stop_reason": "end_turn",
+  "session_id": "4b3b0d58-b492-4db6-a0cc-dd5216269d30",
+  "total_cost_usd": 0.06290760000000001,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3276,
+   "cache_read_input_tokens": 9298,
+   "output_tokens": 215,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3276,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 136,
+     "cache_read_input_tokens": 5208,
+     "cache_creation_input_tokens": 2158,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2158
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-fable-5-2": {
+    "inputTokens": 4,
+    "outputTokens": 215,
+    "cacheReadInputTokens": 9298,
+    "cacheCreationInputTokens": 3276,
+    "webSearchRequests": 0,
+    "costUSD": 0.06290760000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3276,
+    "canonicalModel": "claude-fable-5-2",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"rgq4rb\", \"scores\": {\"up_close\": 5, \"silhouette\": 5, \"materials\": 5, \"damage\": 3, \"game_ready\": 5}, \"weakest\": \"Body is a set of flat, boxy slabs with a paper-thin front fender/door skin and stuck-on panel rectangles; the only damage is painted rust blotches, with no dents or deformation in the geometry.\"}",
+  "ttft_ms": 1282,
+  "type": "result",
+  "duration_ms": 3263,
+  "uuid": "1a25782e-9287-4375-aa68-c1e3ff574449",
+  "ttft_stream_ms": 839,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 839,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 5,
+   "silhouette": 5,
+   "materials": 5,
+   "damage": 3,
+   "game_ready": 5
+  },
+  "weakest": "Body is a set of flat, boxy slabs with a paper-thin front fender/door skin and stuck-on panel rectangles; the only damage is painted rust blotches, with no dents or deformation in the geometry."
+ }
+}

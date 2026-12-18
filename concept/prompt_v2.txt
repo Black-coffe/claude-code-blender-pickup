@@ -1,0 +1,9 @@
+Edit this image. It is a flat orthographic side elevation of a grey blockout of a double-cab pickup truck, nose on the left. Turn it into detailed concept art of a rugged, fictional post-apocalyptic 4x4 double-cab pickup: bolted and welded scrap-metal armour plates over the doors and bed sides, a roof rack loaded with a spare wheel and jerrycans, a heavy welded bull bar on the front, rust streaks, faded and chipped paint.
+
+STRICT GEOMETRY. The grey shapes are exact measurements; paint over them, do not resize them:
+- Wheels: the two grey discs are the exact outer edge of the tyres. Each tyre's outer diameter must equal the grey disc's diameter, with the same centre. Do not enlarge the tyres and do not use oversized off-road tyres; use ordinary all-terrain tyres that fill the grey discs exactly. The bottoms of both tyres touch the same ground line as the grey discs.
+- Keep the wheelbase (distance between wheel centres) exactly as in the input.
+- The top of the roof (not counting the roof rack) is exactly at the top of the grey cab. The body starts and ends where the grey body does; only the bull bar may extend past the front.
+- Same camera: flat orthographic side view, same scale and framing as the input, no perspective.
+
+Plain white background, no ground, no shadow, no scenery, no text, no logos or badges of real car brands.

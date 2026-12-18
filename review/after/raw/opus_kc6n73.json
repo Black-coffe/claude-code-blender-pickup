@@ -1,0 +1,120 @@
+{
+ "judge": "opus",
+ "model": "claude-opus-5-5",
+ "id": "kc6n73",
+ "seconds": 5.9,
+ "cost_usd": 0.035215800000000005,
+ "reply": {
+  "duration_api_ms": 4848,
+  "stop_reason": "end_turn",
+  "session_id": "76fd07a6-eb40-49fb-9777-6caab2265a69",
+  "total_cost_usd": 0.035215800000000005,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3273,
+   "cache_read_input_tokens": 6579,
+   "output_tokens": 385,
+   "output_tokens_details": {
+    "thinking_tokens": 179
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3273,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 308,
+     "cache_read_input_tokens": 3847,
+     "cache_creation_input_tokens": 2158,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2158
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 4,
+    "outputTokens": 385,
+    "cacheReadInputTokens": 6579,
+    "cacheCreationInputTokens": 3273,
+    "webSearchRequests": 0,
+    "costUSD": 0.035215800000000005,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 179,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3273,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"kc6n73\", \"scores\": {\"up_close\": 6, \"silhouette\": 4, \"materials\": 5, \"damage\": 3, \"game_ready\": 5}, \"weakest\": \"The front end is a huge flat slab box with no visible front wheel arch, so the pickup looks like a crate. The rust is repeated flat decal blotches, and the panels show no dents or deformation.\"}",
+  "ttft_ms": 1147,
+  "type": "result",
+  "duration_ms": 5077,
+  "uuid": "50e9f6c2-7a36-4879-a206-dbbe556905b9",
+  "ttft_stream_ms": 747,
+  "time_to_request_ms": 212,
+  "first_content_frame_ms": 747,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 6,
+   "silhouette": 4,
+   "materials": 5,
+   "damage": 3,
+   "game_ready": 5
+  },
+  "weakest": "The front end is a huge flat slab box with no visible front wheel arch, so the pickup looks like a crate. The rust is repeated flat decal blotches, and the panels show no dents or deformation."
+ }
+}

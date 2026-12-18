@@ -1,0 +1,120 @@
+{
+ "judge": "fable",
+ "model": "claude-fable-5-2",
+ "id": "buxwjd",
+ "seconds": 4.3,
+ "cost_usd": 0.0627626,
+ "reply": {
+  "duration_api_ms": 3021,
+  "stop_reason": "end_turn",
+  "session_id": "2b104e3e-4e94-4a81-a887-e82c513ade80",
+  "total_cost_usd": 0.0627626,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3267,
+   "cache_read_input_tokens": 9293,
+   "output_tokens": 215,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3267,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 140,
+     "cache_read_input_tokens": 5203,
+     "cache_creation_input_tokens": 2154,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2154
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-fable-5-2": {
+    "inputTokens": 4,
+    "outputTokens": 215,
+    "cacheReadInputTokens": 9293,
+    "cacheCreationInputTokens": 3267,
+    "webSearchRequests": 0,
+    "costUSD": 0.0627626,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3267,
+    "canonicalModel": "claude-fable-5-2",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"buxwjd\", \"scores\": {\"up_close\": 5, \"silhouette\": 5, \"materials\": 5, \"damage\": 3, \"game_ready\": 5}, \"weakest\": \"No wheels or tyres are visible from the rear and the body ends in a flat bumper slab, so it reads as a floating box; damage is only painted rust patches with no dents or deformed panels, and the stencil number looks mirrored.\"}",
+  "ttft_ms": 1362,
+  "type": "result",
+  "duration_ms": 3289,
+  "uuid": "d6aabb58-e5c5-4b6e-b231-319f27762cc1",
+  "ttft_stream_ms": 923,
+  "time_to_request_ms": 247,
+  "first_content_frame_ms": 923,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 5,
+   "silhouette": 5,
+   "materials": 5,
+   "damage": 3,
+   "game_ready": 5
+  },
+  "weakest": "No wheels or tyres are visible from the rear and the body ends in a flat bumper slab, so it reads as a floating box; damage is only painted rust patches with no dents or deformed panels, and the stencil number looks mirrored."
+ }
+}

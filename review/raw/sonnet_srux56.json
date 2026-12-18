@@ -1,0 +1,120 @@
+{
+ "judge": "sonnet",
+ "model": "claude-sonnet-5-5",
+ "id": "srux56",
+ "seconds": 4.0,
+ "cost_usd": 0.015598099999999998,
+ "reply": {
+  "duration_api_ms": 2889,
+  "stop_reason": "end_turn",
+  "session_id": "450e90f0-875c-4ea3-8fd2-ee0aebd12724",
+  "total_cost_usd": 0.015598099999999998,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3267,
+   "cache_read_input_tokens": 6421,
+   "output_tokens": 188,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3267,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 117,
+     "cache_read_input_tokens": 3766,
+     "cache_creation_input_tokens": 2156,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2156
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 4,
+    "outputTokens": 188,
+    "cacheReadInputTokens": 6421,
+    "cacheCreationInputTokens": 3267,
+    "webSearchRequests": 0,
+    "costUSD": 0.015598099999999998,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3267,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"srux56\", \"scores\": {\"up_close\": 1, \"silhouette\": 3, \"materials\": 1, \"damage\": 2, \"game_ready\": 2}, \"weakest\": \"It is an untextured grey blockout of plain boxes and faceted cylinders, with no glass, lights, bumper, handles, tread or any other vehicle detail.\"}",
+  "ttft_ms": 1358,
+  "type": "result",
+  "duration_ms": 3107,
+  "uuid": "ca47fd0f-929a-45ac-a6e5-a876819d4753",
+  "ttft_stream_ms": 1075,
+  "time_to_request_ms": 204,
+  "first_content_frame_ms": 1075,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 1,
+   "silhouette": 3,
+   "materials": 1,
+   "damage": 2,
+   "game_ready": 2
+  },
+  "weakest": "It is an untextured grey blockout of plain boxes and faceted cylinders, with no glass, lights, bumper, handles, tread or any other vehicle detail."
+ }
+}

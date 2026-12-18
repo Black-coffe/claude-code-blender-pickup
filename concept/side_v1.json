@@ -1,0 +1,26 @@
+{
+  "created": 1796809277,
+  "background": "opaque",
+  "model": "gpt-image-2-2026-04-21",
+  "output_format": "png",
+  "quality": "high",
+  "safety_identifier": null,
+  "size": "1536x1024",
+  "usage": {
+    "input_tokens": 1722,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 186
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 7210
+  },
+  "source": "render\\blockout_side.png",
+  "prompt": "Edit this image. It is a flat orthographic side elevation of a grey blockout of a double-cab pickup truck, nose on the left. Turn it into detailed concept art of a rugged, fictional post-apocalyptic 4x4 double-cab pickup: bolted and welded scrap-metal armour plates over the doors and bed sides, a roof rack loaded with a spare wheel and jerrycans, a heavy welded bull bar on the front, rust streaks, faded and chipped paint, chunky off-road tyres.\n\nKeep the exact same camera: flat orthographic side view, same scale and framing as the input. Keep both wheels exactly where they are and the same size. Keep the wheelbase, the roofline height and the overall length of the body as in the input. Plain white background, no ground, no scenery, no text, no logos or badges of real car brands.",
+  "cost_usd": 0.177858,
+  "revised_prompt": null
+}

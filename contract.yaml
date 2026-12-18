@@ -1,0 +1,1109 @@
+# pickup-4x4 contract: every number used by parts/*.py lives here.
+# Units: metres. Up = +Z, forward = -Y. Origin: ground, midway between axles, centreline.
+# Source keys [D1], [D2] are listed in refs/refs.md, section "Dimension sources".
+#   [D1] Toyota Hilux Double Cab 4x4 (Toyota UK tech spec, 2024-05-28)
+#   [D2] Ford Ranger Wildtrak 2023, 2.0L 4-door Pickup 4x4 (CarExpert)
+# Our truck is fictional; each key value is chosen inside the [D1]..[D2] range.
+
+meta:
+  seed: 4242              # fixed seed for every random choice in every part
+  units: metres
+  tolerance: 0.001        # allowed deviation when measuring a part against the contract
+
+dimensions:
+  wheelbase: 3.180        # D1 3.085 .. D2 3.270
+  track: 1.580            # front = rear here; D1 1.540 front / 1.550 rear .. D2 1.620 / 1.620
+  wheel_diameter: 0.785   # tyre outer diameter; D1 265/65R17 = 0.776 .. D2 255/65R18 = 0.789
+  wheel_width: 0.260      # tyre section width; D2 255 mm .. D1 265 mm
+  overall_length: 5.340   # body only, without add-ons; D1 5.325 .. D2 5.370
+  overall_width: 1.890    # without mirrors; D1 1.855 .. D2 1.918
+  overall_height: 1.860   # D1 1.815 .. D2 1.886
+  ground_clearance: 0.270 # D2 0.234 .. D1 0.310 (Hilux minimum running ground clearance)
+  rear_overhang: 1.255    # D1 1.255 (front overhang is derived: length - wheelbase - rear)
+  bed_inner_length: 1.525 # D1 deck length, double cab
+  bed_inner_width: 1.540  # D1 deck max width
+  bed_depth: 0.480        # D1 deck height (floor to rail)
+
+# Add-on parts that stick out of the body. They lengthen the truck on purpose:
+#   length with add-ons = overall_length + bull_bar.protrusion + rear_light_cage.protrusion
+#                       = 5.340 + 0.270 + 0.065 = 5.675 m
+#   height with add-ons = overall_height + roof_rack.height = 1.860 + 0.120 = 1.980 m
+# Protrusions are read off concept/side_v2.png (mood reference, see concept/README.md):
+# the part's reach past the body end, scaled by the concept's own wheelbase (245 px/m).
+addons:
+  material: bar_black
+  color: [0.06, 0.06, 0.065, 1.0]
+  embed: 0.010              # tube ends and mounts sink this far into what they bolt to
+  bull_bar:
+    protrusion: 0.270       # past the front of the body, along -Y (side_v2: 66.8 px)
+    tube_radius: 0.030
+    upright_x: 0.350        # uprights at +-x
+    top_z: 1.120            # top of the hoop
+    mount_z: 0.600          # where the uprights meet the bumper face (plates clear of its rounded edges)
+    crossbar_z: 0.850
+    wing_z: 0.950           # headlight guards leave the uprights here
+    wing_x: 0.600           # and reach out to here (bolt plate inside the narrowed bumper's flat face)
+    bend_radius: 0.080
+    bend_steps: 4
+    tube_sides: 12
+    mount_plate_size: 0.120   # square bolt plates on the bumper face
+    mount_plate_thickness: 0.020
+  rear_light_cage:
+    protrusion: 0.065       # past the rear of the body, along +Y (side_v2: 15.8 px)
+    tube_radius: 0.012
+    bend_radius: 0.025
+    bend_steps: 3
+    tube_sides: 8
+    lamp_x: [0.800, 0.905]  # tail lamp on the rear face of each bed side (outboard of the tailgate)
+    lamp_z: [0.850, 1.150]
+    lamp_depth: 0.020
+    margin: 0.015           # cage centre line outside the lamp outline
+    bars: 2                 # vertical guard bars across the lens
+    material_lamp: tail_red
+    color_lamp: [0.6, 0.02, 0.02, 1.0]
+  roof_rack:
+    height: 0.120           # rack top above the roof crown (design choice, not cited)
+    tube_radius: 0.016
+    edge_margin: 0.060      # rail centre line inside the roof outline
+    crossbars: 5
+    feet_per_side: 3
+    corner_radius: 0.080
+    bend_steps: 4
+    tube_sides: 10
+    foot_radius: 0.020
+
+# Blockout proportions: design choices for the fictional truck, not cited.
+blockout:
+  collection: blockout
+  material: blockout_grey
+  color: [0.45, 0.45, 0.45, 1.0]
+  body_bottom: 0.550      # underside of hood, cab and bed boxes
+  beltline: 1.250         # top of cab lower body and bed rails
+  hood_top: 1.200
+  cab_length: 2.000       # cowl to cab back, double cab
+  cab_bed_gap: 0.050
+  bed_wall_thickness: 0.050   # front and tailgate walls; side walls fill to overall_width;
+                              # floor top = beltline - bed_depth, floor bottom = body_bottom
+  greenhouse_inset: 0.095     # per side, at the beltline
+  greenhouse_top_inset: 0.125 # extra per side at the roof (tumblehome)
+  windshield_rake: 0.550      # roof starts this far behind the cowl
+  backlight_rake: 0.080       # roof ends this far ahead of the cab back
+  wheel_segments: 32
+  arch_clearance: 0.040       # gap between tyre and wheel-arch cut
+  arch_parts: [hood, bed]     # body blocks that get wheel-arch cuts
+  frame_rail_width: 0.080
+  frame_rail_height: 0.180
+  frame_rail_spacing: 0.800   # centre to centre; outer faces at +-0.44, inside the steered front
+                              # tyres (swept tyre at full lock reaches x = 0.475 at rail height)
+  frame_rail_bottom: 0.420
+  axle_tube_radius: 0.045
+  diff_length: 0.300          # along Y
+  diff_width: 0.300           # along X
+  diff_height: 0.250          # bottom sits exactly at ground_clearance
+
+# Renders of a part (tools/render_views.py). Cameras live in their own collection.
+render:
+  collection: render_rig
+  engine: BLENDER_WORKBENCH
+  resolution_x: 1536
+  resolution_y: 1024          # 3:2, same size the image API returns, so no resampling
+  background: [1.0, 1.0, 1.0] # flat white: easy silhouette extraction
+  margin: 1.15                # frame = largest silhouette extent x margin
+  camera_distance: 20.0       # ortho cameras: distance from the target
+  three_quarter_azimuth_deg: 35.0   # from straight-ahead (-Y) towards +X
+  three_quarter_elevation_deg: 18.0
+  three_quarter_lens_mm: 50.0
+  fit_iterations: 6           # 3/4 camera distance refinement steps
+  states_collection: render_states_rig  # tools/render_states.py: temporary camera + labels
+  states_azimuth_deg: -40.0   # front-left 3/4, higher than the views above: hood, roof, left doors
+  states_elevation_deg: 28.0
+  states_scale: 1.0           # each shot at this x resolution before they are joined side by side
+  crop_pad: 0.03              # shots are cropped to their content plus this x image height
+  label_size: 0.35
+  physics_frames: [6, 14, 90] # tools/render_states.py PHYSICS=True: frames of the kept test scene
+  physics_azimuth_deg: 150.0  # rear-right 3/4: rear window, right rear door, the ram
+  physics_elevation_deg: 30.0
+
+# Concept pass over the blockout (tools/concept_edit.py, tools/measure_side.py).
+concept:
+  model: gpt-image-2
+  size: 1536x1024
+  quality: high
+  budget_usd: 15.00
+  max_call_estimate_usd: 1.00     # refuse a call if logged spend + this would pass the budget
+  # USD per 1M tokens, https://developers.openai.com/api/docs/pricing (read 2026-12-09)
+  price_text_input: 5.00
+  price_image_input: 8.00
+  price_image_output: 30.00
+  drift_limit_pct: 5.0
+  silhouette_threshold: 235       # vehicle pixels: grey value below this on white
+  tyre_roi_factor: 2.0              # tyre search window half-size, x blockout wheel radius
+  fit_min_points: 20                # outline points needed for a tyre circle fit
+  fit_iterations: 3                 # outlier-trimming passes
+  fit_outlier_px: 3.0               # drop outline points farther than this from the circle
+  roof_span: [0.45, 0.75]           # roof measured over this fraction of the wheel-centre span
+  close_kernel: 3                   # px, closes small gaps (panel seams) in the silhouette
+  body_row_factor: 1.2              # body probe row = ground - factor x wheel diameter
+  window_min_height: 0.25           # enclosed holes at least this x wheel diameter tall are windows
+  roof_search_factor: 0.5           # roof edge searched this x wheel diameter above the window tops
+  roof_band_margin: 0.08            # band stops this x wheel diameter above the window tops
+  roof_edge_step: 3                # px, half-step of the vertical brightness difference
+  roof_edge_blur: 2.0               # px, Gaussian sigma before the edge search
+
+# Hard-surface body and detachable parts (parts/body.py, hood.py, door_*.py, tailgate.py,
+# fender_front.py, bumper_*.py, armour_plates.py). Shared layout: parts/_layout.py.
+# Stations not listed here (cowl, cab back, bed front, beltline, roof rake...) come from
+# `dimensions` and `blockout`. All parts are closed, quad-only solids.
+body:
+  material: body_grey
+  color: [0.55, 0.56, 0.58, 1.0]
+  edge_length: 0.100          # target quad size; segment counts = ceil(length / edge_length)
+  side_inset: 0.020           # body sides sit this far inside overall_width/2 (room for armour)
+  panel_gap: 0.006            # shut-line gap between neighbouring parts
+  pillar_width: 0.090         # A and C pillars, along Y
+  b_pillar_width: 0.110
+  pillar_depth: 0.070         # pillars and sills, along X
+  sill_top: 0.680             # top of the sills = bottom of the door openings
+  floor_thickness: 0.040
+  firewall_thickness: 0.040
+  back_wall_thickness: 0.040
+  roof_thickness: 0.040
+  roof_crown: 0.030           # roof centre above its edges (top of crown = overall_height)
+  belt_shoulder: 0.030        # height of the step from body side to greenhouse at the beltline
+  door_split: 0.500           # front door share of the cab side opening, at the beltline
+  back_window_side: 0.120     # cab back wall frame around the rear window
+  back_window_bottom: 0.060
+  back_window_top: 0.060
+  apron_thickness: 0.030
+  radiator_support_depth: 0.080
+  bed_side_bottom: 0.700      # bed side skins start here ahead of the rear arch (the bed front is only
+                              # 0.37 m ahead of the axle: a lower edge would cut the arch open)
+  bed_skirt_bottom: 0.440     # and reach down to here behind it, so the arch wraps the back of the tyre;
+                              # behind the rear bumper's front face they step up over the bumper
+  rocker_bottom: 0.440        # sills (rockers) reach below the cab floor to the fender and bed side bottoms
+  bed_floor_thickness: 0.050
+  arch_rings: 3               # quad rings around a wheel arch
+  arch_block_margin: 0.080    # arch block half-width = arch radius + this (clipped to the panel)
+  flare_width: 0.100          # arch lip flares out over this distance from the arch edge
+  flare_lip: 0.020            # flat band at full flare along the arch edge (an extra quad ring);
+                              # wider than finish.bevel_offset, so the chamfer leaves the lip at
+                              # exactly overall_width/2 (crown is blended out under the flare)
+  tub_clearance: 0.030        # rear wheel tubs (bed wheel housings): inner surface this far from the
+                              # tyre, radially and past its inner sidewall; less than
+                              # blockout.arch_clearance, so the tub shows as a liner lip in the arch
+  tub_thickness: 0.030
+  tub_embed: 0.010            # tub runs this far into the bed side wall (no coplanar faces)
+  attach_display_size: 0.150  # size of the attach-point empties
+  panel_crown: 0.008          # flat-looking skins (bed sides, fenders, tailgate, back wall) bow by this;
+                              # the crown peak sits on the old flat surface, so no dimension grows
+  window_frame_width: 0.022   # U-channel frame around every window opening (into the opening)
+  window_frame_half_depth: 0.016  # frame half-thickness across the panel
+  glass_slot_width: 0.008     # slot for the glass (step 5) in the frame's inner face
+  glass_slot_depth: 0.010
+  windshield_margin: 0.020    # windshield frame kept clear of the roof and cowl
+
+# Finishing applied to every part mesh by parts/_mesh.py (unless a part opts out).
+finish:
+  bevel_offset: 0.006         # chamfer width on hard edges
+  bevel_segments: 2           # 2 = rounded edge with all-quad corners (1 or 3 leave triangles)
+  hard_angle_deg: 50.0        # edges sharper than this get the chamfer (45-degree profile
+                              # chamfers, e.g. on the bumpers, are already chamfers)
+  smooth_angle_deg: 30.0      # shading: smooth faces, edges sharper than this stay sharp
+
+door:
+  edge_length: 0.120          # door skin quad size (fits door budgets with chamfers)
+  thickness: 0.080
+  bulge: 0.012                # outward curvature of the door skin below the beltline
+  window_frame: 0.050         # frame width around the window opening
+  window_bottom_gap: 0.050    # frame below the window, above the beltline; must exceed
+                              # body.belt_shoulder by 2 x finish.bevel_offset or chamfers collide
+  # door card (inner trim panel, part of the door mesh so it swings with it; interior material).
+  # Damaged states push the card in as far as the dented inner skin behind it (ray probes).
+  card_margin: 0.045          # card edge inside the door outline (front, rear, bottom)
+  card_top_gap: 0.030         # card top below the beltline
+  card_gap: 0.004             # card back off the (undamaged) inner skin
+  card_thickness: 0.020
+  card_edge: 0.120            # card grid size, every state
+  card_embed: 0.004           # pieces on the card sink this far into it
+  card_probe: 0.180           # push = deepest skin vertex move within this radius (>= a card cell diagonal)
+  damage_edge: [0.030, 0.150] # door damage: none within this of the front, rear and bottom edges, full
+                              # depth this much further in (shut faces and their chamfer stay put; a
+                              # shorter fade tilts the edge rows of a 10 cm dent past the hard angle)
+  crush_max: 0.112            # cap on every inward move of a damaged door skin (dents, dish, lip); the
+                              # dash and seats keep clear of a card pushed this far (interior.dash_half_width)
+  armrest_z: [0.930, 0.975]
+  armrest_span: [0.30, 0.85]  # along the card, fractions from its front (hinge) edge
+  armrest_depth: 0.035        # into the cabin from the card face (the dash and seats leave room for
+                              # it plus the deepest broken dent)
+  pocket_height: 0.130        # map pocket along the card bottom
+  pocket_span: [0.08, 0.66]
+  pocket_depth: 0.025
+  speaker_at: [0.83, 0.820]   # speaker grille: fraction along the card, height
+  speaker_radius: 0.060
+  speaker_depth: 0.006
+  speaker_sides: 12
+  inner_handle_at: [0.13, 1.080]   # inner release lever: fraction along the card, height
+  inner_bezel: [0.110, 0.050, 0.010]   # length (along Y), height, depth
+  inner_lever: [0.085, 0.016, 0.010]
+  inner_lever_standoff: 0.006
+  # exterior pull handle near the rear (latch) edge; it stands through the armour plate
+  handle_from_rear: 0.130     # handle centre ahead of the door's rear edge
+  handle_z: 1.100
+  handle_length: 0.130        # between the two posts
+  handle_radius: 0.011
+  handle_standoff: 0.032      # grip centre line outside the armour plate face
+  handle_sides: 10
+  handle_bend: [0.014, 3]     # bend radius and points of the post-to-grip bends
+  handle_pad: [0.040, 0.040, 0.006]   # bolt pads on the plate face: length, height, thickness
+  handle_keepout: 0.360       # damage sites (door skin and its armour plate) stay this far from the handle
+  handle_fade: [0.100, 0.240] # damage displacement fades in between these distances from the handle
+
+hood:
+  edge_length: 0.150          # coarser than body.edge_length: a 3 cm crown needs few rows
+  thickness: 0.040
+  crown: 0.030
+  front_drop: 0.060
+
+fender:
+  thickness: 0.030
+  flare: 0.020                # arch lip pushed out to exactly overall_width/2
+  bottom: 0.440               # skin bottom, below blockout.body_bottom: the arch wraps the tyre down to
+                              # near the axle (= body.rocker_bottom, so it meets the rocker flush)
+
+tailgate:
+  thickness: 0.050            # = blockout bed_wall_thickness
+  latch_z: 1.170              # latch centre on the outer face, on the centre line
+  latch_bezel: [0.220, 0.060, 0.010]    # length (along X), height, depth
+  latch_lever: [0.160, 0.022, 0.012]    # pull-up lever under the bezel's top lip
+  latch_lever_drop: 0.012     # lever centre below the latch centre
+  latch_embed: 0.003
+  latch_key: [0.140, 0.009, 0.014, 8]   # lock cylinder: x offset, radius, length out of the face, sides
+  latch_keepout: 0.300
+  latch_fade: [0.100, 0.220]
+
+bumper:
+  depth: 0.200                # along Y, inside the body length
+  chamfer: 0.040              # all beam edges: 2-segment rounded chamfer of this width
+  front_half_width: 0.700     # ends inboard of the front tyres (inner face 0.66): from the front the
+                              # tyres show beside the bumper, as on a 4x4 (the rear bumper keeps body width)
+  front_bottom: 0.500         # high off the ground: approach angle, tyres visible under it
+  front_top: 0.780
+  rear_bottom: 0.420
+  rear_top: 0.680             # below the bed floor and bed sides
+
+armour:
+  seed_offset: 101            # plates use random.Random(meta.seed + seed_offset)
+  thickness: 0.010
+  bevel_offset: 0.003         # thinner chamfer than finish.bevel_offset: two must fit in 10 mm
+  standoff: 0.008            # thickness + standoff <= body.side_inset, so width stays in contract
+  margin: 0.050               # plate edge to panel edge
+  bed_plates_per_side: 2
+  jitter_size: 0.030          # plates shrink by 0..this (width and height), so they stay on their panel
+  jitter_angle_deg: 3.0       # +- in-plane rotation (keeps plates inside overall_width)
+
+wheel:                        # parts/wheel.py: one wheel mesh, four instances
+  rim_diameter: 0.432         # 17 in, the D1 tyre size 265/65R17
+  rim_width: 0.190            # 7.5 in
+  rim_flange_height: 0.018
+  rim_flange_width: 0.014
+  rim_barrel_thickness: 0.006
+  rim_flange_knee: [0.5, 0.4] # mid point of the flange curve, as fractions of (width, height)
+  circle_segments: 48         # around the rim, disc and brake disc
+  bevel_offset: 0.0015        # steel edge chamfer (the 6 mm disc cannot take finish.bevel_offset)
+  bead_width: 0.200           # tyre width at the bead (sidewall narrows from wheel_width to this)
+  bead_gap: 0.002             # tyre bead sits this far off the rim seat (no coincident faces)
+  shoulder_radius: 0.030      # rounding between tread and sidewall
+  shoulder_steps: 3           # points on that rounding
+  sidewall_bulge: 0.5         # sidewall bows out by this x (wheel_width - bead_width) / 2
+  # Off-road (mud-terrain) tread, carved INTO the tyre envelope above (wheel_diameter, wheel_width,
+  # sidewall bulge), so the tyre never grows past the size the tubs and clearances are built for.
+  # Per tyre half (w from the centre line outward): an inner block row, a groove, an outer row that
+  # runs over the shoulder onto the sidewall as lugs. The rows are staggered by half a period and
+  # the left and right halves by half a period too; blocks lean into a chevron.
+  tread_depth: 0.020          # groove depth on the tread and the shoulder (along the surface normal)
+  tread_periods: 20           # blocks per row around the circumference
+  tread_block: 0.42           # block share of one period (at the block top)
+  tread_wall: 0.04            # draft of the block walls, share of one period
+  tread_inner_row: [0.010, 0.050]   # w span of the inner block row (centre groove inside it)
+  tread_outer_row: 0.064      # outer row starts here and runs to the tread edge and over the shoulder
+  tread_chevron: 0.12         # blocks shift by this share of a period from the centre to the tread edge
+  sidewall_points: [0.30, 0.40, 0.62, 0.80, 0.92]   # sidewall rows, as fractions from shoulder to bead
+  lug_long: 0.30              # every other shoulder lug runs down the sidewall to this fraction
+  sidewall_recess: 0.006      # the sidewall between the lugs and the rim protector rib is this much lower
+  rim_rib: [0.80, 0.92]       # rim protector rib (not recessed) just above the bead
+  valve_angle_deg: 15.0       # valve stem position around the wheel (from local +X)
+  valve_base: [0.070, 0.004]  # base: w, and depth into the rim barrel's inner face
+  valve_tilt_deg: 35.0        # leans inward (towards the axis) from the axle direction
+  valve_length: 0.030
+  valve_radius: 0.0035
+  valve_cap: [0.010, 0.0050]  # cap length and radius at the stem's end
+  valve_sides: 8
+  disc_offset: 0.035          # wheel disc (face) from the rim centre plane, outward
+  disc_thickness: 0.006
+  disc_dish: 0.022            # disc bows outward towards the centre by this
+  bore_radius: 0.050
+  hole_count: 8               # holes in the steel disc
+  hole_radii: [0.120, 0.165]
+  hole_columns: [2, 4]        # of 6 columns per hole sector: hole spans columns 2..3
+  sector_columns: 6
+  lug_count: 6
+  lug_circle_radius: 0.0698   # 6 x 139.7 mm bolt pattern, common on mid-size pickups (design choice)
+  lug_nut_radius: 0.011       # across corners / 2
+  lug_nut_height: 0.020
+  nut_chamfer: [0.8, 0.75]    # top chamfer starts at this x height, top face is this x radius
+  hub_radius: 0.047
+  hub_protrusion: 0.010       # hub cap in front of the disc centre
+  brake_disc_radii: [0.080, 0.160]
+  brake_disc_thickness: 0.028
+  brake_disc_offset: -0.030   # brake disc outer face, from the rim centre plane (inboard)
+  material_tyre: tyre_rubber
+  color_tyre: [0.05, 0.05, 0.05, 1.0]
+  material_steel: steel_rim
+  color_steel: [0.35, 0.36, 0.38, 1.0]
+
+front_end:                    # parts/front_end.py: grille, radiator panel, headlights, indicators
+  depth: 0.080                # fascia sits this deep in front of the radiator support
+  bottom_gap: 0.010           # above the front bumper
+  grille_half_width: 0.480    # openings keep >= 2 x finish.bevel_offset of fascia between them
+  grille_z: [0.820, 1.030]
+  grille_slats: 6
+  slat_thickness: 0.018
+  slat_setback: 0.010         # slat fronts behind the fascia face
+  frame_size: 0.030           # grille surround: width into the opening and depth into it
+  frame_lip: 0.010            # surround overlaps the fascia face by this
+  frame_proud: 0.020          # surround stands this far in front of the fascia face
+  radiator_depth: 0.040
+  headlight_x: [0.560, 0.850]
+  headlight_z: [0.890, 1.020]
+  indicator_z: [0.820, 0.870]
+  bezel_size: 0.020           # headlight bezel, same profile rules as the grille surround
+  lens_recess: 0.012
+  material_dark: trim_black
+  color_dark: [0.03, 0.03, 0.035, 1.0]
+  material_lens: lens_clear
+  color_lens: [0.85, 0.88, 0.9, 1.0]
+  material_amber: lens_amber
+  color_amber: [0.95, 0.5, 0.05, 1.0]
+
+chassis:                      # parts/chassis.py: frame rails, crossmembers, fuel tank, exhaust
+  rail_height: 0.100          # rails sit just under the body floor and clear the axle tubes
+  crossmember_y: [-1.900, -0.700, 0.500, 1.200, 2.400]
+  crossmember_width: 0.060
+  crossmember_height: 0.080
+  tank_x: [-0.850, -0.560]     # left side, outboard of the rail (clear of crossmembers)
+  tank_y: [0.150, 0.950]
+  tank_z: [0.360, 0.520]
+  exhaust_radius: 0.030
+  exhaust_x: 0.580             # right side, between rail (0.44) and tyre inner face (0.66): pipe
+                              # 47 mm from the rear tyre, muffler 60 mm from the rail
+  exhaust_path_y: [-1.050, -0.900, 1.150, 1.300, 1.900, 2.050, 2.600]  # drops out of the engine bay
+                              # behind the front tub (clear of the steered tyre), rises over the rear
+                              # axle, ends ahead of the rear bumper
+  exhaust_path_z: [0.700, 0.440, 0.440, 0.500, 0.500, 0.440, 0.440]
+  muffler_y: [-0.500, 0.200]
+  muffler_radius: 0.080
+  muffler_sides: 24
+  tube_sides: 12
+  bend_radius: 0.080
+  bend_steps: 4
+  muffler_end_chamfer: 0.020
+  exhaust_end_chamfer: 0.008
+  material: chassis_black
+  color: [0.08, 0.08, 0.09, 1.0]
+
+axles:                        # parts/axles.py: front and rear solid axles (diff bottom = ground_clearance)
+  tube_radius: 0.045          # = blockout axle_tube_radius
+  tube_sides: 16
+  flange_radius: 0.070        # hub flange at each tube end, against the wheel's brake disc
+  flange_length: 0.030
+  end_chamfer: 0.008
+  pinion_radius: 0.050        # pinion snout from the diff towards the middle of the truck
+  pinion_length: 0.140
+  diff_length: 0.300          # = blockout diff box
+  diff_width: 0.300
+  diff_height: 0.250
+  diff_bevel: 0.040           # diff housing chamfer (replaces finish.bevel_offset on this part)
+  material: axle_steel
+  color: [0.12, 0.12, 0.13, 1.0]
+
+interior:                     # parts/interior.py: cab interior (left-hand drive), one mesh on the floor
+  # --- front seats (two, at +-seat_x): riser, cushion with side bolsters, reclined back with bolsters,
+  # headrest on two posts. Profiles: [x as a fraction of the half-width, height (cushion) or forward
+  # offset (back, towards -Y)] for the top / front chain; the base / back chain is flat.
+  seat_x: 0.400
+  seat_width: 0.460           # outer edge 0.63: the door cards' armrests keep clear even fully crushed
+  front_cushion_y: [-0.150, 0.330]
+  cushion_z: [0.700, 0.860]   # cushion base (top of the riser), cushion top at its middle
+  cushion_profile: [[-1.0, 0.015], [-0.72, 0.045], [-0.48, 0.0], [0.48, 0.0], [0.72, 0.045], [1.0, 0.015]]
+  cushion_roll: 0.045         # front edge rounded over this (top drops and the face slopes back by it)
+  roll_steps: 3               # rings on that rounding (and on the seat backs' rounded tops)
+  cushion_rows: 6             # rings along the cushion between the rolled front and the back
+  riser_inset: 0.040          # riser box inside the cushion outline (x and y)
+  front_back_y: [0.330, 0.430]
+  back_top: 1.440
+  back_recline: 0.100         # seat back top sits this far behind its bottom (+Y)
+  back_profile: [[-1.0, 0.030], [-0.74, 0.065], [-0.50, 0.0], [0.50, 0.0], [0.74, 0.065], [1.0, 0.030]]
+  back_rows: 7
+  back_bolster_fade: 0.65     # bolsters fade out above this share of the back's height
+  back_top_round: 0.035       # top ring drops in by this (rounded top)
+  headrest: [0.260, 0.085, 0.180]   # width, depth, height
+  headrest_gap: 0.035         # between the back top and the headrest
+  headrest_post: [0.007, 0.070, 6]  # radius, x spacing from the centre, sides
+  # --- rear bench: one cushion and one back across the cab, three seat contours
+  rear_cushion_y: [0.620, 1.000]
+  rear_back_y: [1.000, 1.090]
+  rear_half_width: 0.620
+  rear_cushion_profile: [[-1.0, 0.015], [-0.86, 0.040], [-0.70, 0.0], [-0.22, 0.0], [0.0, 0.020], [0.22, 0.0], [0.70, 0.0], [0.86, 0.040], [1.0, 0.015]]
+  rear_back_top: 1.420
+  rear_back_profile: [[-1.0, 0.020], [-0.86, 0.050], [-0.70, 0.0], [-0.22, 0.0], [0.0, 0.020], [0.22, 0.0], [0.70, 0.0], [0.86, 0.050], [1.0, 0.020]]
+  rear_headrest_x: 0.400      # two rear headrests at +-x (same size as the front ones, no posts)
+  # --- dashboard: one profile (y, z) lofted across the cab; top chain front to back, then the
+  # bottom chain back to front (each bottom point under its top partner)
+  dash_profile: [[-0.790, 1.240], [-0.620, 1.240], [-0.550, 1.225], [-0.490, 1.100], [-0.500, 1.020], [-0.560, 0.960], [-0.620, 0.950], [-0.790, 0.950]]
+  dash_z: [0.950, 1.240]      # its z range (the door cards and dents decide how wide it may be)
+  door_clearance: 0.006       # dash ends stop this far inside the deepest damaged door card
+  # instrument cluster in front of the driver: a visor (same kind of profile, lofted across the
+  # cluster) over dials on the dash face between dash_profile points 2 and 3
+  visor_profile: [[-0.620, 1.230], [-0.580, 1.285], [-0.520, 1.295], [-0.485, 1.265], [-0.500, 1.252], [-0.525, 1.278], [-0.570, 1.270], [-0.600, 1.220]]
+  visor_half_width: 0.180
+  dials: [[-0.065, 0.040], [0.065, 0.040], [-0.140, 0.019], [0.140, 0.019]]   # x from the wheel centre, radius
+  dial_bezel: [0.006, 0.009]  # ring width, height out of the dash face
+  dial_face: [0.003, 0.006]   # dial disc: height out of the face, thickness (sinks into the dash)
+  dial_sides: 16
+  needle: [0.85, 0.005, 0.003, 40.0]   # length (x dial radius), width, thickness, angle from straight up (deg)
+  dial_ticks: [9, 240.0, 0.22, 0.0035, 0.0015]   # count, sweep (deg, centred on straight up), length (x dial radius), width, height off the dial face; front_end lens colour
+  centre_stack: [0.100, 1.000, 1.110, 0.018]   # half-width, z range, depth out of the dash face
+  # --- steering: wheel (rim torus, hub, three spokes), column with shroud into the dash
+  steering_x: -0.400
+  steering_centre_yz: [-0.420, 1.180]
+  steering_radius: 0.190
+  steering_tube_radius: 0.016
+  steering_tilt_deg: 25.0     # wheel plane leans back from vertical by this
+  steering_ring_sides: 24
+  steering_tube_sides: 8
+  steering_hub: [0.055, 0.040, 12]   # radius, thickness, sides
+  steering_spokes: [0.0, 180.0, 270.0]   # spoke directions in the wheel plane (deg, 0 = +X, 90 = up)
+  spoke_radius: 0.011
+  spoke_sides: 6
+  column_radius: 0.025
+  column_length: 0.300        # from the wheel centre forward into the dashboard
+  column_shroud: [0.080, 0.230, 0.070, 0.060]   # from, to (along the column from the wheel centre), width, height
+  # --- centre console with gear lever and handbrake, pedals
+  console: [0.100, -0.560, 0.200, 0.760]   # half-width, y from, y to, top z
+  gear_lever: [-0.230, -0.180, 0.990, 0.009]   # base y, top y, top z, rod radius
+  gear_knob: [0.012, 0.022, 0.026, 0.022, 0.012]   # ring radii of the knob, bottom to top
+  gear_knob_height: 0.055
+  gear_boot: [0.040, 0.016, 0.080]   # half-size at the console, at the top, height
+  handbrake: [0.000, 0.170, 0.050, 0.015, 0.012]   # y from, y to, rise, half-width, half-height
+  round_sides: 8              # rods and knobs
+  pedal_x: [-0.500, -0.390, -0.270]   # clutch, brake, accelerator
+  pedal_pivot: [-0.700, 0.965] # y, z of the hanging pedals' pivots (inside the dash bottom)
+  pedal_pad_yz: [-0.640, 0.735]
+  pedal_arm: [0.009, 6]       # radius, sides
+  pedal_pad: [0.035, 0.040, 0.007]   # half-width, half-height, thickness
+  accelerator: [-0.690, 0.660, 0.028, 0.080, 0.007, 30.0]   # y, z centre, half-width, half-height, thickness, lean back (deg)
+  bevel: 0.012                # soft chamfer on seats, dash and console (replaces finish.bevel_offset here)
+  material: interior_grey
+  color: [0.2, 0.2, 0.21, 1.0]
+  material_fabric: seat_fabric
+  color_fabric: [0.16, 0.14, 0.12, 1.0]
+
+# Damage states (parts/_damage.py). Every panel part builds three meshes on one attach point:
+#   <name> (intact, visible), <name>_dented and <name>_broken (hidden until swapped in).
+# Damage is applied to the open skin before it is thickened, so each state is a closed quad solid.
+damage:
+  parts: [body, hood, door_front, door_rear, tailgate, fender_front, bumper_front, bumper_rear, armour_plates]
+  states: [intact, dented, broken]
+  seed_offset: 202            # sites use random.Random(meta.seed + seed_offset + crc32(object name))
+  edge_scale: 0.7             # damaged skins are meshed at this x the intact edge length (dents 4-8 cells
+                              # across; 0.5 put the dented and broken trucks over lod0_total)
+  site_margin: 0.060          # dent and hole centres stay this far inside the skin outline
+  dents: 4                    # dent sites per skin
+  dent_radius: [0.150, 0.300]
+  dent_depth: [0.040, 0.075]  # along the skin's inward normal (2-4.5 cm did not read: the panel saw paint only)
+  dent_aspect: [1.0, 2.4]     # long / short axis of the dent ellipse (glancing hits leave creases)
+  dent_peak: 0.6              # profile: 0 = smooth bell, 1 = impact cone (sharp centre, smooth rim)
+  dent_spacing: 0.8           # sites at least this x (r1 + r2) apart
+  broken_dent_scale: 1.5      # broken state: the same dents, this much deeper
+  broken_dents: 2             # and this many more sites per skin
+  plate_dents: 3              # impacts per armour plate, shared with the skin under it (same sites, depth, mask)
+  holes: 2                    # torn holes per skin (broken state)
+  hole_radius: [0.090, 0.170]
+  hole_jag: 0.35              # outline radius varies by +- this fraction (torn, not round)
+  hole_lobes: [3, 5, 8]       # sine lobes summed for the outline
+  tear_snap: 0.45             # torn edge points slide towards the jagged outline by at most this
+                              # x edge length (more could fold the quads next to them)
+  tear_depth: 0.040           # torn edge bent inward by up to this (petals)
+  tear_reach: 1.8             # bend fades out at this x hole radius
+  tear_jitter: 0.12           # torn edge points move in-plane by +- this x edge length
+  tear_min_corner_sin: 0.10   # after tear and lip, every corner of a kept face turns the same way by
+                              # at least this (sine); faces that don't are pulled back towards their
+                              # pre-tear shape (halving the move each round), no bow-tie quads
+  tear_untangle_rounds: 8
+  tear_max_fold_deg: 45.0     # ... and no kept quad bends further than this across a diagonal (a lip
+                              # curl inside one quad row unwraps past uv.stretch_p99_max)
+  lip_width: 0.090            # band of metal along a hole's outline that curls inward (petals)
+  lip_curl_deg: [25.0, 70.0]  # curl angle at the torn edge, varying petal by petal (bend radius
+                              # lip_width / angle >= 7 cm, wider than any solidified panel is thick;
+                              # 85 sheared the lip quads past uv.stretch_p99_max)
+  lip_petals: [4, 7]          # petals around one hole
+  lip_thickness: 0.004        # torn rims are thinned to this after thickening: sheet metal, not a slab
+  lip_taper: 0.200            # thick slabs (doors 8 cm, bed sides 15.5 cm) come back to full thickness
+                              # over this distance from the rim (a step would fold their back faces)
+  hollow_wall: 0.004          # closed beams (bumpers): broken state is a sheet shell this thick
+  min_part_faces: 2           # a torn-off island smaller than this many faces is removed
+  # skins next to a moving panel (roof over the door tops, bed sides at the tailgate, the tailgate):
+  # no dent or petal within edge_band of the skin outline, full depth edge_ramp further in, so a
+  # damaged state never crosses a shut gap into the door or tailgate swing
+  edge_band: 0.100
+  edge_ramp: 0.100
+  edge_sample: 0.010          # outline resampled at this spacing for the distance lookup
+
+glass:                        # parts/glass.py: panes in the frame slots, and their pre-fractured shards
+  material: glass
+  color: [0.55, 0.68, 0.72, 0.35]
+  thickness: 0.005            # < body.glass_slot_width, centred in the slot
+  edge_clearance: 0.002       # pane edge stops this short of the slot bottom
+  seed_offset: 303
+  shards:                     # Voronoi cells per pane
+    windshield: 40
+    rear_window: 24
+    door: 20
+  impact_share: 0.5           # this share of the Voronoi seeds clusters around an impact point
+  impact_spread: 0.12         # m, Gaussian spread of the clustered seeds
+  impact_zone: [0.3, 0.7]     # impact point lies inside this fraction of the pane (both axes)
+  seed_spacing: 0.35          # seeds at least this x sqrt(pane area / shard count) apart
+  shard_gap: 0.0015           # cracks: neighbouring shards are this far apart
+  min_edge: 0.002             # shard outline points closer than this are merged
+
+# checks/physics_test.py: rigid-body hits on a copy of the truck in its own scene.
+physics_test:
+  scene: physics_test
+  frames: 90
+  fps: 24
+  substeps: 20                # rigid-body world substeps per frame
+  solver_iterations: 20
+  gravity: -9.81
+  ground_size: 30.0           # passive ground box (top at z = 0)
+  ground_thickness: 1.0
+  margin_static: 0.0005       # collision margins; static + dynamic must stay well below the glass
+  margin_dynamic: 0.0002      # slot clearance per face ((glass_slot_width - thickness) / 2 = 1.5 mm),
+                              # or shards touch both slot walls and friction clamps them in the air
+  friction: 0.8
+  restitution: 0.05
+  damping: [0.1, 0.2]         # linear, angular (dynamic bodies)
+  shard_density: 2500.0       # kg/m^3, glass
+  projectile_radius: 0.040
+  projectile_mass: 1.0
+  projectile_speed: 8.0
+  launch_distance: 0.8        # projectiles start this far from their target point
+  launch_frames: 4            # driven (kinematic) for this many frames, then free
+  # each projectile flies at the centre of a window (its glass mount) along its direction;
+  # the window it hits is swapped for its shards at frame 1
+  projectile_targets: [glass_windshield, glass_door_front_L, glass_door_rear_R, glass_rear_window]
+  projectile_dirs_x: [0.0, 1.0, -1.0, 0.0]   # flight directions, one per target
+  projectile_dirs_y: [1.0, 0.0, 0.0, -1.0]
+  projectile_dirs_z: [-0.2, -0.1, -0.1, -0.2]
+  heavy_size: [0.5, 0.5, 0.5]
+  heavy_mass: 1500.0
+  heavy_speed: 5.0
+  heavy_target: door_front_R  # the ram hits this panel; it is swapped to its broken state
+  heavy_dir: [-1.0, 0.0, 0.0]
+  broken_panels: [door_front_R, hood_panel]   # shown in the broken state during the test
+  floor_tolerance: 0.005      # lowest point of any body may dip this far below z = 0
+  max_travel: 3.0             # no dynamic body ends or passes further than this from its start
+  shard_min_drop: 0.05        # a shard "fell" if its centre ends this much lower
+  shard_fall_share: 0.6       # at least this share of each hit window's shards must fall
+
+# UV unwrap of every part mesh (parts/_uv.py, run by _mesh.make_mesh) and checks/uv_check.py.
+# Each mesh gets its own square texture, the smallest of texture_sizes its islands fit at
+# texel_density, so the density is the same on every part of the truck.
+uv:
+  layer: UVMap
+  texel_density: 480.0        # px per metre (4.8 px/cm) on every part. The largest mesh (body shell,
+                              # 39 m2 with its inner faces) must fit 4096 px: 512 px/m packs to 97%
+                              # of the target at best (skyline packer; Blender's packers reach 89%)
+  texture_sizes: [64, 128, 256, 512, 1024, 2048, 4096]
+  padding_px: 4               # between islands and to the texture border
+  seam_angle_deg: 40.0        # unchamfered edges sharper than this are seams (chamfered hard edges
+                              # are seamed along the chamfer's middle line); smooth panels and dents
+                              # stay whole
+  method: ANGLE_BASED
+  split_rounds: 12            # islands that still fold or overlap after unwrap are split and redone
+  split_tolerance_px: 0.02    # parts/_uv.py overlap test (stricter than overlap_tolerance_px below)
+  checker_px: 32              # viewport checker (tools/uv_checker.py): one square = this many texels
+  checker_light: [0.9, 0.9, 0.9, 1.0]
+  checker_dark: [0.25, 0.25, 0.27, 1.0]
+  checker_engine: BLENDER_EEVEE  # node materials in the viewport (render.engine is Workbench)
+  checker_view_distance: 1.10 # viewport distance from the truck centre, x overall_length
+  checker_tint_squares: 8     # a coloured tint changes every this many squares (shows orientation)
+  # checks/uv_check.py thresholds
+  overlap_tolerance_px: 0.05  # triangles are shrunk by this before the overlap test (shared edges touch)
+  density_tolerance: 0.02     # every island's texel density within +- this share of texel_density
+  face_density_range: [0.7, 1.4]   # area-weighted 1st..99th percentile of per-face density / target
+  stretch_mean_max: 1.10      # area-weighted mean of sigma_max / sigma_min (1 = no angle stretch)
+  stretch_p99_max: 1.60       # area-weighted 99th percentile of the same
+
+# Procedural materials, bakes and texture sets (tools/texsets.py, bake_textures.py, bake_job.py,
+# apply_textures.py; checks/texture_check.py). No AI images: every pixel comes from shader nodes.
+# Each set is an atlas of 4096 px UDIM tiles (1001, 1002, ...). Every mesh keeps its own UV layout
+# (uv section) and gets a square of its uv_texture_px in its set's tiles (BakeUV layer), so the
+# baked texel density is uv.texel_density everywhere. Damage states are separate meshes, so each
+# state has its own baked squares: the masks follow the dents and tears of that state.
+textures:
+  layer: BakeUV
+  tile_px: 4096
+  dir: textures               # final sets; Blender cannot write here, the host copies them from bake_dir
+  bake_dir: out/bake          # scene copy, logs and baked tiles (written by the background bakes)
+  set_names: [body, interior, wheels_underside, glass_decals]
+  sets:                       # parts in each set
+    body: [body, hood, door_front, door_rear, tailgate, fender_front, bumper_front, bumper_rear, armour_plates, bull_bar, rear_light_cage, roof_rack, front_end]
+    interior: [interior]
+    wheels_underside: [wheel, chassis, axles]
+    glass_decals: [glass]
+  decal_sheet_set: glass_decals
+  decal_sheet_px: 2048        # the decal sheet is a square of this size in its set (480 px/m too)
+  maps: [basecolor, normal, orm]   # basecolor RGBA (alpha = opacity), tangent normal (OpenGL, +Y up),
+                                   # orm = R occlusion, G roughness, B metallic
+  # background bake processes
+  processes: 1                # the GPU is shared with other apps: one bake worker
+  device: OPTIX               # shared, busy GPU: pass times swing (7 s .. 1032 s); the CPU worker
+                              # only got ~2.6 cores (~370 s every pass), so the GPU is still faster
+  mask_samples: 2             # per pixel, mask pass (edge + occlusion rays, baked once per tile)
+  samples: 1                  # per pixel, the other passes (finest noise period is ~12 texels)
+  bevel_samples: 4
+  ao_samples: 8
+  ao_distance: 0.20           # m, occlusion and grime reach
+  edge_radius: 0.012          # m, bevel-normal radius that finds edges for wear
+  edge_wear_range: [0.004, 0.04]   # 1 - dot(bevel normal, normal) mapped to 0..1 edge wear
+  margin_px: 4                # bake bleed (EXTEND: from the neighbouring face across the seam). 2 left
+                              # sub-texel chamfer slivers on the tyre unbaked (98 % coverage)
+  key_color: [1.0, 0.0, 1.0, 1.0]  # unbaked pixels; checks/texture_check.py finds them
+  dilate_px: 8                # after the bake, unbaked texels take their baked neighbours' colour
+                              # this many rings out (sub-texel slivers, mip bleed); further out: tile mean
+  # masks
+  dent_ref: 0.045             # dent depth (m) that counts as full damage
+  tear_reach: 2.2             # tear mask fades out at this x hole radius from the hole centre
+  dirt_height: 0.75           # m above ground: dirt fades out up to here
+  noise_scale: 3.0            # large blotches (1/m)
+  detail_scale: 40.0          # chips and grain (1/m)
+  streak_scale: [12.0, 12.0, 0.8]  # rust streaks: stretched noise, long along world Z
+  chip_noise: [1.8, 1.2]      # chip score: weights of the fine and the large noise (around 0.5)
+  rust_noise: [0.9, 2.8]      # rust score: same (large weight = big patches)
+  bump_strength: 0.35
+  bump_distance: 0.004        # m of relief for height 1 (exaggerated: 1 mm gave < 4 degrees of tilt and
+                              # the chips did not read); the normal map is
+                              # derived from the baked height x bump_strength (bake_job.height_to_normal)
+  # colours are linear RGB
+  rust_light: [0.16, 0.058, 0.022]
+  rust_dark: [0.045, 0.018, 0.010]
+  metal_color: [0.30, 0.30, 0.31]
+  dirt_color: [0.12, 0.09, 0.055]
+  surface_of:                 # source material (part scripts) -> surface
+    body_grey: paint
+    bar_black: tube
+    trim_black: rubber
+    lens_clear: lens
+    lens_amber: lens
+    tail_red: lens
+    tyre_rubber: rubber
+    steel_rim: rim
+    chassis_black: underside
+    axle_steel: bare
+    interior_grey: interior
+    seat_fabric: fabric
+    glass: glass
+  part_surface:               # whole part overrides
+    armour_plates: scrap
+  # metal surfaces: paint over steel. chip / rust: base amount, + edge, + dent, + tear weights
+  surfaces:
+    paint:     {kind: metal, paint: [0.085, 0.105, 0.125], fade: 0.45, paint_rough: 0.55, chip: 0.26, chip_edge: 0.9, chip_dent: 0.6, chip_tear: 1.0, rust: 0.40, rust_edge: 0.5, rust_dent: 0.4, rust_tear: 1.0, streaks: 0.5, dirt: 0.6, decals: true}
+    tube:      {kind: metal, paint: [0.035, 0.035, 0.038], fade: 0.25, paint_rough: 0.6, chip: 0.30, chip_edge: 0.9, chip_dent: 0.6, chip_tear: 1.0, rust: 0.55, rust_edge: 0.6, rust_dent: 0.4, rust_tear: 1.0, streaks: 0.3, dirt: 0.5, decals: false}
+    rim:       {kind: metal, paint: [0.05, 0.05, 0.055], fade: 0.2, paint_rough: 0.55, chip: 0.25, chip_edge: 0.9, chip_dent: 0.0, chip_tear: 0.0, rust: 0.55, rust_edge: 0.6, rust_dent: 0.0, rust_tear: 0.0, streaks: 0.2, dirt: 0.8, decals: false}
+    underside: {kind: metal, paint: [0.03, 0.03, 0.033], fade: 0.15, paint_rough: 0.65, chip: 0.20, chip_edge: 0.9, chip_dent: 0.0, chip_tear: 0.0, rust: 0.45, rust_edge: 0.5, rust_dent: 0.0, rust_tear: 0.0, streaks: 0.4, dirt: 1.0, decals: false}
+    scrap:     {kind: metal, paint: [0.10, 0.11, 0.115], fade: 0.5, paint_rough: 0.6, chip: 0.45, chip_edge: 0.9, chip_dent: 0.6, chip_tear: 1.0, rust: 0.55, rust_edge: 0.5, rust_dent: 0.5, rust_tear: 1.0, streaks: 0.6, dirt: 0.6, decals: false}
+    bare:      {kind: metal, paint: [0.30, 0.30, 0.31], fade: 0.0, paint_rough: 0.4, chip: 1.0, chip_edge: 0.0, chip_dent: 0.0, chip_tear: 0.0, rust: 0.35, rust_edge: 0.3, rust_dent: 0.0, rust_tear: 0.0, streaks: 0.2, dirt: 0.8, decals: false}
+    interior:  {kind: metal, paint: [0.035, 0.037, 0.040], fade: 0.1, paint_rough: 0.7, chip: 0.0, chip_edge: 0.0, chip_dent: 0.0, chip_tear: 0.0, rust: 0.0, rust_edge: 0.0, rust_dent: 0.0, rust_tear: 0.0, streaks: 0.0, dirt: 0.3, decals: false}
+    fabric:    {kind: metal, paint: [0.050, 0.043, 0.036], fade: 0.25, paint_rough: 0.95, chip: 0.0, chip_edge: 0.0, chip_dent: 0.0, chip_tear: 0.0, rust: 0.0, rust_edge: 0.0, rust_dent: 0.0, rust_tear: 0.0, streaks: 0.0, dirt: 0.35, decals: false}
+    rubber:    {kind: rubber, color: [0.022, 0.022, 0.024], rough: 0.88, dirt: 0.45}
+    lens:      {kind: lens, rough: 0.08, dirt: 0.4}       # colour: the part's own material colour
+    glass:     {kind: glass, color: [0.55, 0.68, 0.72], alpha: 0.30, rough: 0.05, dirt: 0.5, edge_dirt: 0.8}
+  # decals (on paint): stencils baked into the panels, and a sheet with the same art plus
+  # runtime damage decals (bullet hole, scorch) in the decal set. Placed on a panel's intact
+  # bounding box: face = outward axis, up = decal up, u / v = centre as a fraction of the box
+  # across / up the face, size = height (m). All states of the panel take it.
+  decal_cells: [star, number, stripes, bullet_hole, scorch]
+  decal_number: "07"
+  decal_color: [0.55, 0.55, 0.50]
+  decal_wear: 0.35
+  decals:
+    hood_star:      {object: hood_panel, cell: star, face: [0, 0, 1], up: [0, -1, 0], u: 0.5, v: 0.55, size: 0.50, aspect: 1.0}
+    # doors: armour plates cover them up to ~10 cm below the belt, so the side stars go on the fenders
+    fender_L_star:  {object: fender_front_L, cell: star, face: [-1, 0, 0], up: [0, 0, 1], u: 0.5, v: 0.78, size: 0.22, aspect: 1.0}
+    fender_R_star:  {object: fender_front_R, cell: star, face: [1, 0, 0], up: [0, 0, 1], u: 0.5, v: 0.78, size: 0.22, aspect: 1.0}
+    tailgate_number: {object: tailgate_panel, cell: number, face: [0, 1, 0], up: [0, 0, 1], u: 0.5, v: 0.5, size: 0.30, aspect: 1.2}
+    bumper_stripes: {object: bumper_rear_beam, cell: stripes, face: [0, 1, 0], up: [0, 0, 1], u: 0.5, v: 0.5, size: 0.12, aspect: 8.0}
+  apply_on_build: true        # tools/build_all.py ends with tools/apply_textures.py when every set is on disk
+  # Solid view (Color: Texture) ignores the texture's alpha but honours the material's viewport alpha:
+  # tools/apply_textures.py gives these sets' baked materials this viewport colour (RGBA), so the glass
+  # reads as tinted and see-through in the live window. Game engines use the baked alpha.
+  viewport_color: {glass_decals: [1.0, 1.0, 1.0, 0.28]}
+  # procedural look preview (tools/bake_textures.py MODE = "preview"; Cycles, background process)
+  preview_samples: 64
+  preview_size: [1600, 1000]
+  preview_camera: [-5.2, -6.0, 2.6]
+  preview_rotation_deg: [74.5, 0.0, -40.7]
+  preview_lens: 40.0
+  preview_sky: [0.55, 0.60, 0.65]
+  preview_sky_strength: 0.6
+  preview_sun: 3.5
+  preview_sun_rotation_deg: [45.8, 11.5, -51.6]
+  # checks/texture_check.py
+  density_tolerance: 0.02     # baked texel density within +- this share of uv.texel_density
+  coverage_min: 0.999         # share of sampled face points that must be baked (not key_color)
+
+# Front-axle steering (parts/axles.py builds the kingpin empties; parts/body.py sizes the front
+# wheel tubs around the tyre swept over the whole steering range; parts/_layout.py steer_sweep).
+steering:
+  kingpin_x: 0.740            # vertical kingpin axes through the front wheel centres, at +-x
+                              # (50 mm inboard of the tyre centre plane: scrub radius)
+  lock_deg: 30.0              # inner front wheel at full lock; Ackermann gives the outer one less
+  sweep_samples: [0.5, 12, 720]   # tyre sweep: steering step (deg), rings across the width, points per ring
+
+# Rig and animation actions (tools/vehicle_rig.py; checks/motion_check.py). Attach empties are
+# parented by their `mounts_on`; truck_root carries the drive motion, truck_sprung (child of the
+# root) pitches on the suspension; axles, kingpins and wheels hang under the root (unsprung).
+# Every action keys every frame (linear), from frame 1, so a game engine can play them one by one.
+motion:
+  collection: rig
+  root: truck_root
+  sprung: truck_sprung
+  display_size: 0.400
+  pitch_centre: [0.0, 0.0, 0.400]   # sprung-body pitch axis (along X) passes through here
+  unsprung: [axle_front_bolts, axle_rear_bolts]   # mount on the root instead of the chassis frame
+  mount_alias: {body: body_shell, frame: chassis_frame, ground: truck_sprung}
+  substeps: 8                 # kinematics integration steps per frame
+  hinges: [door_front_L_hinge, door_front_R_hinge, door_rear_L_hinge, door_rear_R_hinge, tailgate_hinge]
+  hinge_limit_deg: {door_front: 68.0, door_rear: 75.0, tailgate: 90.0}   # by the hinge's part
+  open_frames: {door_front: 24, door_rear: 24, tailgate: 30}
+  close_frames: {door_front: 18, door_rear: 18, tailgate: 24}
+  drive_speed: 6.0            # m/s (21.6 km/h); brake starts from this speed
+  drive_frames: 48
+  brake_decel: 7.0            # m/s^2, constant until the wheels stop (2.6 m from 6 m/s)
+  brake_settle_frames: 30     # after the stop: the body rocks back and settles
+  pitch_per_decel_deg: 0.09   # steady nose-down pitch per m/s^2 of deceleration (0.63 deg at brake_decel;
+                              # the overshoot must keep the front tyres off the broken fenders' petals)
+  pitch_freq: 1.4             # Hz, sprung-body pitch mode
+  pitch_damping: 0.45         # damping ratio of that mode
+  steer_speed: 3.0            # m/s along the rear-axle path
+  steer_frames: [12, 36, 12]  # ramp to full lock, hold, ramp back to straight
+
+# tools/playblast.py: each action through one static camera, fitted to everything the truck covers
+# during the action. MODE render writes render/motion_<action>.mp4 (offscreen viewport render,
+# Solid view, Texture colour, floor grid); MODE live plays the same shots in the live window.
+playblast:
+  collection: playblast_rig   # temporary camera (removed afterwards)
+  resolution: [1280, 720]
+  lens: 35.0
+  margin: 1.12                # frame = fitted extent x margin
+  sample_step: 3              # frames between the samples the fit uses
+  hold_s: 0.6                 # live: pause on the last frame before the next action
+  # azimuth (deg, from straight ahead (-Y) towards +X) and elevation (deg) of each shot
+  views:
+    door_front_L: [-115.0, 22.0]
+    door_rear_L: [-115.0, 22.0]
+    door_front_R: [115.0, 22.0]
+    door_rear_R: [115.0, 22.0]
+    tailgate: [150.0, 25.0]
+    drive: [-90.0, 12.0]
+    brake: [-90.0, 8.0]
+    steer: [-35.0, 30.0]
+  follow: [steer]             # these shots ride on truck_root (fitted to the truck, the grid shows the curve)
+
+# checks/motion_check.py: swept-clearance proof of every action.
+motion_check:
+  door_clearance_min: 0.002   # moving door (all states, its plate and glass) to anything else, every frame
+  wheel_clearance_min: 0.010  # tyres to anything during steer and brake; to the tubs while steering:
+                              # body.tub_clearance (the body pitching on its suspension may close
+                              # the tub gap down to this)
+  roll_tolerance: 1.0e-5      # m per frame: |tyre arc - travel of the hub centre along the wheel's heading|
+  roll_subframes: 8           # the travel is summed over this many steps per frame
+
+# Levels of detail (tools/build_lods.py, tools/lodsets.py; checks/lod_check.py). Every part mesh in
+# every damage state gets one decimated copy per level (edge collapse, UVs carried along), on the same
+# attach empty as its LOD0, in the level's collection. One collapse ratio per state is solved so the
+# whole truck lands on `ratio` x its LOD0 triangles in each damage state (the states share the
+# meshes they all show); boxes too small to simplify (glass panes) are reused unchanged.
+lod:
+  collection: lod             # holds the level collections; excluded from the view layer
+  levels: [lod1, lod2, lod3]
+  ratio: [0.50, 0.25, 0.10]   # level triangles / LOD0 triangles, whole truck, per damage state
+  tolerance: 0.005            # allowed |level / LOD0 - ratio|
+  keep_below: 12              # meshes with this many triangles or fewer are reused unchanged (the glass panes)
+  min_tris: 8                 # no LOD mesh goes below this (a closed triangular slab; glass shards)
+  suffix: _LOD                # <object>_LOD1 ...; the FBX names the LOD0 objects <object>_LOD0
+  # tools/lod_show.py: the levels in a row beside LOD0 in the live window (collection instances)
+  show_collection: lod_show
+  show_spacing: 3.8           # m along +X between neighbouring levels
+  show_view: [-24.0, 12.0]    # azimuth (deg, from straight ahead (-Y) towards +X), elevation (deg)
+  show_margin: 1.05
+  label_size: 0.36
+  label_z: 2.55               # label baseline above the ground
+
+# tools/export_fbx.py writes out/fbx/<name>.fbx (rig empties, every mesh of every state at LOD0-LOD3)
+# and out/fbx/<name>@<action>.fbx per action (the rig empties, one take named after the action).
+# checks/fbx_roundtrip.py imports them back and compares with the live scene.
+fbx:
+  dir: fbx                    # under out/
+  name: pickup_4x4
+  axis_forward: -Z
+  axis_up: Y
+  global_scale: 1.0
+  apply_scale_options: FBX_SCALE_ALL
+  simplify: 1.0e-6            # drops constant curves only (a key goes when it differs by < 1e-9 relative)
+  matrix_tol: 1.0e-4          # world matrices (m and unit axes), every frame of every take
+  vertex_tol: 1.0e-5          # m, world-space vertex positions
+  uv_tol: 1.0e-6
+  noise_tol: 1.0e-3           # m / rad: keys on a static ancestor under a moving parent (exporter float noise)
+
+# tools/detail_views.py: fixed live-window views for before/after comparisons (Solid, Color: Texture).
+# Each view: target point [x, y, z], azimuth (deg, from straight ahead (-Y) towards +X), elevation (deg),
+# view distance (m) and lens (mm, the 3D view's 72 mm sensor). SNAPSHOT writes
+# render/detail_<view>_<tag>.png (offscreen viewport render at the render resolution); MODE compare
+# joins the before and after shots side by side into render/detail_<view>.png.
+detail_views:
+  gap_px: 16                  # between the two halves of a comparison
+  gap_color: [1.0, 1.0, 1.0, 1.0]
+  views:
+    truck_3q: {target: [0.0, 0.10, 0.95], azimuth: -38.0, elevation: 16.0, distance: 6.3, lens: 50.0}
+    wheel:    {target: [-0.85, -1.590, 0.400], azimuth: -58.0, elevation: 10.0, distance: 1.35, lens: 50.0}
+    handle:   {target: [-0.96, 0.000, 1.100], azimuth: -122.0, elevation: 10.0, distance: 1.25, lens: 50.0}
+    cabin:    {target: [-0.30, -0.300, 1.120], azimuth: -50.0, elevation: 22.0, distance: 2.5, lens: 50.0}
+    cockpit:  {target: [-0.30, -0.500, 1.000], azimuth: -121.6, elevation: 30.5, distance: 0.89, lens: 18.0, action: door_front_L_open, frame: end}   # driver door open, eye in the opening by the B-pillar
+    front:    {target: [0.0, 0.00, 0.95], azimuth: 0.0, elevation: 6.0, distance: 6.0, lens: 85.0}     # straight at the nose
+    side:     {target: [0.0, 0.10, 0.95], azimuth: -90.0, elevation: 4.0, distance: 5.4, lens: 50.0}   # left side (-X), whole length
+    rear:     {target: [0.0, 0.00, 0.95], azimuth: 180.0, elevation: 8.0, distance: 6.0, lens: 85.0}   # straight at the tailgate
+  tile_state: out/bake/tile_state.json   # tools/tile_state.py: what every baked tile was baked from
+
+# Build order for a full rebuild (tools/build_all.py) and the per-part mesh checks.
+assembly:
+  parts: [blockout, body, hood, door_front, door_rear, tailgate, fender_front, bumper_front, bumper_rear, armour_plates, wheel, front_end, chassis, axles, interior, bull_bar, rear_light_cage, roof_rack, glass]
+  blockout_hidden: all        # the real parts now replace every blockout piece
+
+mesh_check:
+  parts: [body, hood, door_front, door_rear, tailgate, fender_front, bumper_front, bumper_rear, armour_plates, wheel, front_end, chassis, axles, interior, bull_bar, rear_light_cage, roof_rack, glass]
+  # Damaged states and shards are swapped in, never shown together with the intact mesh:
+  # LOD0 and tri_budget count intact meshes only; each other state has its own budget (all instances).
+  tri_budget_damaged:         # per part, dented and broken; ~10% over use. The whole truck in each damage
+                              # state must also land in lod0_total (checks/lod_check.py)
+    body: 19500
+    hood: 1900
+    door_front: 6200          # door cards and handles; the card keeps its intact grid when damaged
+    door_rear: 6200
+    tailgate: 1500
+    fender_front: 4100
+    bumper_front: 2100
+    bumper_rear: 2100
+    armour_plates: 5300
+    glass: 3000               # all shards of all six panes
+  min_face_area: 1.0e-7       # m^2; smaller faces count as degenerate
+  min_edge_length: 1.0e-5     # m
+  lod0_total: [80000, 120000] # whole-truck LOD0 triangle range
+  tri_budget:                 # game triangles per part, all instances. Third detail pass: budgets were
+                              # re-split before modelling (slack taken from parts that finished well
+                              # under theirs) so they still sum inside lod0_total
+    body: 16400               # + rockers and the rear-arch skirts reaching down to the arch bottoms
+    hood: 1200
+    door_front: 5000          # + door cards, inner and exterior handles
+    door_rear: 5000
+    tailgate: 1200            # + latch
+    fender_front: 3000
+    bumper_front: 700
+    bumper_rear: 700
+    armour_plates: 3500
+    wheel: 48000              # 4 instances; the carved mud-terrain tread fits the same budget
+    front_end: 6000
+    chassis: 5500
+    axles: 1500
+    interior: 14000           # seats with bolsters and headrests, bench, dash with cluster, wheel,
+                              # console, gear lever, handbrake, pedals
+    bull_bar: 2000
+    rear_light_cage: 1200
+    roof_rack: 1000
+    glass: 100                # six intact panes; budgets sum to 116,000
+
+# Step 9: blind panel review (tools/review_renders.py in Blender, tools/review_panel.py on the host).
+# Every subject is rendered from every view (offscreen viewport render, Solid / Color: Texture, the
+# same lights for all), the renders are copied under random ids into blind_dir (outside the project,
+# so a judge cannot read this file or CLAUDE.md), and each judge scores each render in a fresh
+# headless call: claude -p --model <id> --output-format json, cost from total_cost_usd.
+review:
+  seed_offset: 909            # ids and order: random.Random(meta.seed + seed_offset)
+  views: [truck_3q, wheel, handle, cabin, cockpit, front, side, rear]   # detail_views names
+  render_dir: render/review   # <subject>_<view>.png
+  blind_dir: ../review_blind  # relative to the project root; one folder per id, holding only that render
+  key: review/key.json    # id -> subject, view (sealed until the scores are in)
+  raw_dir: review/raw     # one CLI JSON reply per judge per id
+  scores: review/scores.json
+  report: review/panel_report.md
+  id_length: 6
+  subjects:
+    ours_intact: {kind: ours, state: intact}
+    ours_dented: {kind: ours, state: dented}
+    ours_broken: {kind: ours, state: broken}
+    blockout:    {kind: blockout}           # known-bad: the hidden blockout part
+    reference:   {kind: reference}          # known-good: the CC0 model below
+  reference:
+    file: refs/kenney_car-kit/truck.glb
+    source: "https://opengameart.org/content/car-kit (Kenney Car Kit 3.1, kenney_car-kit_3.1.zip)"
+    licence: "License: (Creative Commons Zero, CC0) http://creativecommons.org/publicdomain/zero/1.0/  (refs/kenney_car-kit/License.txt)"
+    collection: review_reference
+    yaw_deg: 0.0              # extra turn about Z so its nose points at -Y like ours
+    fit: length               # uniform scale so its length along Y matches our intact truck
+  judges:
+    fable: claude-fable-5-2
+    opus: claude-opus-5-5
+    sonnet: claude-sonnet-5-5
+  budget_usd: 60.0            # step budget, all calls together (trial included)
+  cost_section: "Step 9: blind panel review"   # costs.md section of this round
+  step_label: 9 panel
+  max_usd_per_call: 3.0       # --max-budget-usd for one call
+  workers: 4                  # judge calls running at once
+  timeout_s: 600
+  rubric:
+    scale: [1, 10]            # 1 = unacceptable for a game asset, 10 = could ship as is
+    criteria:
+      up_close: "Up close a player recognises the vehicle and sees how it works: door handles, hinges, tyre tread, clear glass with a cabin behind it."
+      silhouette: "Silhouette and proportions read as a believable 4x4 pickup."
+      materials: "Materials and texturing: painted metal, rubber, glass, plastic and wear read as what they are; texture detail is even and not stretched."
+      damage: "Believable damage: dents, tears and breakage look like impacts on real panels. If no damage is visible, judge whether the surfaces look like real panels that could take damage."
+      game_ready: "Game-ready: clean shapes and shading, no holes, z-fighting, floating or interpenetrating parts or texture errors; it could ship in a game."
+    weakest: "The weakest point of this render, in one line."
+  # Step 10: the same panel again (views, rubric, prompt, judges) on our truck only, after the pass on
+  # dents, torn lips, wheel arches and the front bumper. Keys here override the ones above for this round
+  # (tools/review_renders.py ROUND = "rerun"; tools/review_panel.py <mode> rerun).
+  rerun:
+    subjects: [ours_intact, ours_dented, ours_broken]
+    seed_offset: 910          # fresh ids and order: no id or position repeats round one
+    render_dir: render/review_after
+    blind_dir: ../review_blind_after
+    key: review/after/key.json
+    raw_dir: review/after/raw
+    scores: review/after/scores.json
+    report: review/after/panel_report.md
+    compare: review/after/before_after.md   # before (round one) vs after, per judge per view
+    budget_usd: 60.0
+    cost_section: "Step 10: panel rerun after the fixes"
+    step_label: 10 rerun
+
+# The destruction clip: tools/destruction_clip.py (live session; MODE build / render / status) and
+# tools/clip_job.py (background Blender: renders the frames with Cycles, then encodes the mp4).
+# The clip has its own scene: linked copies of the built truck and Bullet rigid bodies; the truck
+# itself is a free body on sprung wheels (truck, below). Nothing that breaks is keyframed: shards hang on breakable FIXED joints, the torn door
+# on one breakable joint (hinges + latch), the heavy hit is a wrecking ball on a HINGE joint.
+# Blender has no initial velocity for rigid bodies, so each projectile is driven (kinematic) for
+# launch_frames along its flight line and then flies free; the release point is raised by the
+# ballistic drop, so gravity lands it on its aim point. Panels swap to their prepared state
+# (dented / broken / shards) at the contact frame the baked simulation reports (the first frame the
+# projectile's velocity changes by more than contact_dv x its speed).
+clip:
+  scene: destruction_clip
+  fps: 30
+  seconds: 11.0
+  resolution: [1920, 1080]
+  samples: 64                 # Cycles on the shared GPU (one render process), denoised
+  device: OPTIX
+  motion_blur_shutter: 0.5    # frames
+  frames_dir: out/clip/frames # PNG frames (resumable; empty it after changing the clip); the mp4 is encoded from them
+  blend: out/clip/clip.blend  # the live file with the clip scene, saved for the background render
+  video: render/destruction_clip.mp4
+  report: out/clip/clip_report.json
+  substeps: 30                # rigid-body world substeps per frame
+  solver_iterations: 30
+  # gravity, friction, restitution, damping, collision margins, shard density, ground thickness and
+  # shard_min_drop: the physics_test values
+  launch_frames: 4
+  contact_dv: 0.3
+  # every pane hangs as its shards; a pane shows its shards from its shot's contact frame, or (not
+  # shot) from the first frame one of its shards has moved crack_shift (m) off its frame
+  crack_shift: 0.004
+  glass_break_impulse: 0.2    # FIXED joint of each shard to its frame breaks above this impulse (2.0: only
+                              # the shards the projectile touched came loose, 6 of 40 in the windshield;
+                              # 0.6: a cracked pane mostly stayed in its frame; a shard's own weight puts
+                              # ~0.003 on it per substep)
+  # the door that is torn off: one convex body (door + its armour plate), joined to the truck body.
+  # Bullet compares break_impulse with the joint's impulse in one substep: the door's weight puts
+  # 60 x 9.81 / (fps x substeps) = 0.65 on it, the door glass shot passes at most a few shard joints'
+  # 0.6 through, yet a joint at 4 still broke there; the kinematic blast front puts ~mass x push_speed
+  # = 360 on it in one substep
+  door: {target: door_front_L, plate: armour_door_front_L, glass: glass_door_front_L, mass: 60.0, break_impulse: 20.0}
+  # shots: time (s, planned contact), target (glass pane: its mount's impact point; panel: damage site
+  # [skin, dent] of its dented mesh), dir (flight), speed (m/s), mass (kg), radius (m), launch (m of free
+  # flight before the aim point), effect (shatter | dent | tear), swap: {object: state} at contact
+  shots:
+    hood:       {time: 1.4, target: hood_panel, site: [0, 2], dir: [0.5, -0.45, -1.0], speed: 22.0, mass: 2.0, radius: 0.045, launch: 2.5, effect: dent, swap: {hood_panel: dented}}
+    fender:     {time: 2.5, target: fender_front_L, site: [0, 0], dir: [1.0, 0.25, -0.15], speed: 22.0, mass: 2.0, radius: 0.045, launch: 2.5, effect: dent, swap: {fender_front_L: dented}}
+    door_glass: {time: 3.6, target: glass_door_front_L, dir: [1.0, 0.15, -0.20], speed: 22.0, mass: 2.0, radius: 0.045, launch: 2.5, effect: shatter}
+    # a hit from outside drives a door inwards (into the cab): the round that tears it off flies in
+    # through the shattered door window (it does not collide with the door body, whose convex hull
+    # spans the window) and goes off on what it hits inside (effect blast)
+    door_tear:  {time: 4.8, target: glass_door_front_L, dir: [1.0, 0.10, -1.10], speed: 26.0, mass: 3.0, radius: 0.050, launch: 3.0, effect: blast}
+    windshield: {time: 6.2, target: glass_windshield, dir: [0.25, 1.0, -0.30], speed: 25.0, mass: 4.0, radius: 0.045, launch: 2.5, effect: shatter}
+  # the blast, at the round's contact frame (found in a first bake; the simulation is then baked again
+  # with the blast in it): the blast front is a thin kinematic plate (push_area x the door's extent in Y
+  # and Z, centred on its centre of mass) gap inside the door's inner face, that moves outwards at
+  # push_speed for push_frames frames and then leaves the simulation. It collides with the door body
+  # only. (A FORCE field was tried: it pushes with a force, not an acceleration, so the 0.3 kg shards
+  # lying in the cab got 200 x the door's speed.) The spent round leaves the simulation; a point light
+  # flashes where it went off.
+  blast: {push_speed: 4.5, push_frames: 2, push_area: [0.8, 0.6], push_thickness: 0.02, gap: 0.02, flash_w: 60000.0, flash_frames: 3, flash_color: [1.0, 0.72, 0.42]}
+  # the heavy hit: a wrecking ball on a cable (HINGE about +Y at the pivot), held release_deg out
+  # towards -X and let go at release_time; it meets the target's damage site on its way down, and
+  # hangs rest_clearance clear of the panel afterwards (hanging against it, it hid the broken door)
+  # The panels it hits are found after the bake: every damaged part whose nearest damage site lies
+  # within reach.broken (m) of the ball's surface at contact shows its broken state from then on,
+  # within reach.dented its dented state (prepared states are made for the parts within reach.plan of
+  # the aim point).
+  heavy: {target: door_rear_L, site: [0, 0], radius: 0.40, mass: 2000.0, cable: 7.0, rest_clearance: 1.2, release_deg: 75.0, release_time: 7.6, cable_radius: 0.025, reach: {broken: 0.25, dented: 0.6, plan: 1.6}, swap: {glass_door_rear_L: shards}}
+  # camera: azimuth (deg, from straight ahead (-Y) towards +X), elevation, distance: [start, end]
+  # the truck is not pinned: one ACTIVE compound body (parent at the centre of mass com; children are
+  # the parts' LOD<collision_lod> meshes as MESH shapes) on four sprung wheels (each wheel an ACTIVE
+  # convex body on a GENERIC_SPRING joint: vertical travel +-travel, spring_hz with the body's
+  # quarter mass, damping_ratio of critical; the other axes locked, so a sideways push skids the tyres).
+  # The springs rest where they were built, so the simulation starts settle_s before the clip's first
+  # frame (the body settles onto them out of shot). collision_skip: parts left out of the compound (the
+  # body shell holds the panes in 1.5 mm slots: its collision mesh broke every windshield joint at once;
+  # loose shards land on the dash, seats, hood and doors instead).
+  truck: {mass: 2600.0, com: [0.0, -0.15, 0.85], collision_lod: 2, collision_skip: [body_shell], wheels: [road_wheel_FL, road_wheel_FR, road_wheel_RL, road_wheel_RR], wheel_mass: 45.0, spring_hz: 1.8, damping_ratio: 0.25, travel: 0.09, settle_s: 1.0}
+  # camera: target, azimuth (deg, from straight ahead (-Y) towards +X), elevation, distance: [start, end]
+  # (it ends in front of the truck: the ball hangs on the left of the broken door); the move eases in and out,
+  # depth of field focused on the target (which follows the truck's slide)
+  camera: {target: [[-0.3, 0.0, 0.95], [0.5, 0.0, 0.95]], azimuth: [-55.0, -22.0], elevation: [9.0, 12.0], distance: [10.5, 9.2], lens: 40.0, fstop: 5.6}
+  ground_size: 80.0           # physics ground box (30 m: a ricochet rolled off its edge)
+  ground_render_m: 600.0      # the textured ground plane (reaches nearly to the horizon)
+  # light: the HDRI alone; it is turned so its sun stands at sun_azimuth (same convention as the
+  # camera): low behind the truck's left side, so the light rakes along the panels the shots dent
+  light: {strength: 1.0, sun_azimuth: -150.0, ground_variation: 0.18, ground_variation_m: 9.0}
+  # CC0 environment (Poly Haven, https://polyhaven.com/license), fetched by the host with
+  # tools/fetch_env.py into dir (not tracked; md5 from the Poly Haven API)
+  env:
+    dir: assets/env
+    hdri: {id: quarry_03, author: Sergej Majboroda, file: quarry_03_4k.exr, url: "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/quarry_03_4k.exr", md5: 0af2200d3c2b20ceb0fbbd4c7166711f}
+    ground:
+      id: gravelly_sand
+      author: Dario Barresi
+      tile_m: 2.48            # the scan's real size
+      maps:
+        diff:  {file: gravelly_sand_diff_2k.jpg, url: "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravelly_sand/gravelly_sand_diff_2k.jpg", md5: b90aa766dac59af8c136321149ca86bc}
+        rough: {file: gravelly_sand_rough_2k.jpg, url: "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravelly_sand/gravelly_sand_rough_2k.jpg", md5: ffa5636da8fad6a051030218f2c01a92}
+        nor:   {file: gravelly_sand_nor_gl_2k.jpg, url: "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravelly_sand/gravelly_sand_nor_gl_2k.jpg", md5: cad65c6ba322bbd7f89e72f00d9508cf}
+  steel_color: [0.08, 0.08, 0.085]
+  checks:                     # clip_report.json "green"
+    contact_window_s: 0.35    # every hit lands within this of its planned time
+    shards_fell_min: 0.25     # share of a shattered pane's shards that drop by physics_test.shard_min_drop
+    door_away_min: 1.0        # the torn door ends at least this far (m) from where it hung
+    floor_tolerance: 0.01     # no body ever dips below -this
+    truck_slide_min: 0.4      # the heavy hit moves the truck at least this far (m)
+    truck_rock_min_deg: 2.0   # and tilts it at least this much
+    truck_tip_max_deg: 30.0   # without turning it over
+    heavy_broken_min: 1       # parts the heavy hit breaks

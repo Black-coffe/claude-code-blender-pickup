@@ -1,0 +1,163 @@
+# Homework contract: every number used by objects/*.py and checks/*.py lives here.
+# A trimmed copy of the pickup-4x4 contract (same rules, same damage model, same UV targets).
+# Units: metres. Up = +Z. Loaded by lib/_contract.py (a YAML subset: nested maps, numbers,
+# strings, bools, inline lists and maps; no "- item" lists).
+
+meta:
+  seed: 4242                  # fixed seed for every random choice (damage sites, fracture cells)
+
+attach:
+  display_size: 0.150         # size of the attach-point empties
+
+# Finishing applied to every mesh by lib/_mesh.py make_mesh
+finish:
+  bevel_offset: 0.006         # chamfer width on hard edges
+  bevel_segments: 2           # 2 = rounded edge with all-quad corners (1 or 3 leave triangles)
+  hard_angle_deg: 50.0        # edges sharper than this get the chamfer
+  smooth_angle_deg: 30.0      # shading: smooth faces, edges sharper than this stay sharp
+
+# UV unwrap (lib/_uv.py, run by make_mesh) and checks/uv_check.py
+uv:
+  layer: UVMap
+  texel_density: 480.0        # px per metre on every mesh
+  texture_sizes: [64, 128, 256, 512, 1024, 2048, 4096]
+  padding_px: 4
+  seam_angle_deg: 40.0
+  method: ANGLE_BASED
+  split_rounds: 12
+  split_tolerance_px: 0.02
+  overlap_tolerance_px: 0.05  # check: triangles shrunk by this before the overlap test
+  density_tolerance: 0.02     # check: every island within +- this share of texel_density
+  face_density_range: [0.7, 1.4]
+  stretch_mean_max: 1.10
+  stretch_p99_max: 1.60
+
+# Damage states (lib/_damage.py). An object may override any key in objects.<name>.damage.
+damage:
+  states: [intact, dented, broken]
+  seed_offset: 202            # sites use random.Random(meta.seed + seed_offset + crc32(object name))
+  edge_scale: 0.7             # damaged skins are meshed at this x the intact edge length
+  site_margin: 0.060          # dent and hole centres stay this far inside the skin outline
+  dents: 4
+  dent_radius: [0.150, 0.300]
+  dent_depth: [0.040, 0.075]
+  dent_aspect: [1.0, 2.4]     # long / short axis of the dent ellipse
+  dent_peak: 0.6              # 0 = smooth bell, 1 = impact cone
+  dent_spacing: 0.8
+  broken_dent_scale: 1.5      # broken: the same dents, this much deeper
+  broken_dents: 2             # ... and this many more
+  plate_dents: 3              # impacts shared by a skin and a plate over it (impact_sites)
+  holes: 2                    # torn holes per skin (broken state)
+  hole_radius: [0.090, 0.170]
+  hole_jag: 0.35
+  hole_lobes: [3, 5, 8]
+  tear_snap: 0.45
+  tear_depth: 0.040
+  tear_reach: 1.8
+  tear_jitter: 0.12
+  tear_min_corner_sin: 0.10
+  tear_untangle_rounds: 8
+  tear_max_fold_deg: 45.0
+  lip_width: 0.090            # band along a hole's outline that curls inward (petals)
+  lip_curl_deg: [25.0, 70.0]
+  lip_petals: [4, 7]
+  lip_thickness: 0.004        # torn rims are thinned to this: sheet metal, not a slab
+  lip_taper: 0.200
+  hollow_wall: 0.004          # closed beams (damaged_box): broken state is a sheet shell this thick
+  min_part_faces: 2
+  edge_band: 0.100            # outline_mask / edge_band=True: no damage this close to the outline
+  edge_ramp: 0.100
+  edge_sample: 0.010
+
+# checks/fracture_test.py: Voronoi fracture of the intact mesh (our own; no Cell Fracture add-on)
+fracture:
+  seed_offset: 505
+  cells: 24                   # Voronoi seeds inside the bounding box
+  impact_share: 0.5           # this share of the seeds clusters around the projectile's hit point
+  impact_spread: 0.12         # m, Gaussian spread of the clustered seeds
+  min_shard_volume: 1.0e-7    # m^3; smaller pieces are dropped (and counted as lost volume)
+  volume_tolerance: 0.01      # the shards together keep the object's volume within this share
+  min_shards: 8               # at least this many shards
+
+# checks/physics_test.py: the shards on breakable joints, hit by a projectile (Bullet, CPU)
+physics:
+  fps: 24
+  frames: 144                 # 6 s: the last shards come to rest
+  substeps: 20                # Bullet steps per frame (10 let a falling shard sink 14 mm into the ground)
+  solver_iterations: 20
+  gravity: -9.81
+  ground_size: 20.0
+  ground_thickness: 1.0
+  lift: 0.002                 # an object that mounts_on ground starts this far above it
+  hang_clearance: 0.050       # a hung object (hinge, bolt) starts this far above the ground
+  friction: 0.8
+  restitution: 0.05
+  damping: [0.1, 0.2]         # linear, angular
+  margin: 0.0001              # collision margin of every body (1 mm made touching shards overlap by 2 mm
+                              # and push each other apart: a solid crate shed shards under its own weight)
+  density: 1500.0             # kg/m^3 of the shards (override per object)
+  neighbour_eps: 1.0e-4       # shards sharing 3+ vertices within this are joined
+  joint_break_dv: 0.40        # m/s: a joint between neighbouring shards breaks at this x the mean
+                              # shard mass (Bullet impulse per substep)
+  anchor_reach: 0.06          # shards this close to the mount are fixed to it (see README)
+  projectile_radius: 0.060
+  projectile_mass_share: 0.25 # projectile mass = this x the object's mass (the example door: 20 kg;
+                              # 0.20 broke too little on 1 of 38 test doors)
+  projectile_speed: 6.0
+  projectile_dir: [-1.0, 0.2, -0.15]   # world direction of flight (the door's outer skin faces +X)
+  launch_frame: 24            # the projectile starts flying here: the frames before prove the object holds
+  launch_frames: 4            # driven (kinematic) for this many frames, then free
+  launch_distance: 0.6        # released this far before its hit point
+  hold_tolerance: 0.01        # before the hit, no shard moves further than this
+  moved_min: 0.10             # a shard "came off" if it ends this far from its start
+  break_share_min: 0.10       # at least this share of the shards must come off (a solid 0.6 m test crate
+                              # shed 3 of 24; the example door sheds 5-20 of 24)
+  floor_tolerance: 0.010      # nothing below z = -this in any frame (landing door shards sank up to 8 mm
+                              # for a frame at 20 substeps; more substeps broke the joints under weight)
+  rest_floor_tolerance: 0.003 # ... and nothing below -this in the last frame
+  max_travel: 4.0             # no shard further than this from its start
+  rest_speed: 0.15            # m/s: every shard slower than this over the last rest_frames
+  rest_frames: 6
+
+# Thresholds of the other checks
+checks:
+  min_face_area: 1.0e-7       # m^2; smaller faces count as degenerate
+  min_edge_length: 1.0e-5     # m
+  dent_min: 0.020             # dented: some point moved at least this far from the intact surface
+  torn_volume_loss: 0.005     # broken: lost at least this share of the volume, or opened a hole
+  volume_gain_max: 0.010      # damaged states gain at most this share of the intact volume
+  deviation_max: 0.250        # and no point moves further than this from the intact surface
+  literals_allowed: [0, 1, 2, 0.5]   # numbers an object script may type; every other one goes here
+
+# One section per object. The check reads objects.<file name>; budgets are game triangles.
+objects:
+  example_door:
+    mounts_on: frame          # what the hinge hangs on (not ground: anchored along the hinge line)
+    tri_budget: 2500          # intact
+    tri_budget_damaged: 4500  # dented and broken, each
+    width: 0.950              # hinge edge (y = 0) to latch edge
+    height: 1.150
+    thickness: 0.070
+    beltline: 0.620           # window frame above, bowed panel below
+    window_bottom_gap: 0.050
+    window_top_frame: 0.060
+    window_side_frame: 0.060
+    crown: 0.012              # outward bow of the panel below the beltline
+    edge_length: 0.100        # skin quad size (damaged: x damage.edge_scale)
+    crush_max: 0.060          # cap on every inward move of the skin
+    damage_edge: [0.030, 0.150]   # no damage within this of the hinge, latch and bottom edges; full depth this much further in
+    paint_material: door_paint
+    paint_color: [0.42, 0.45, 0.40, 1.0]
+    handle_material: handle_black
+    handle_color: [0.03, 0.03, 0.03, 1.0]
+    handle_from_latch: 0.130
+    handle_z: 0.560
+    handle_length: 0.130
+    handle_radius: 0.011
+    handle_standoff: 0.035
+    handle_embed: 0.004       # posts sink this far into the skin
+    handle_bend_radius: 0.014
+    handle_bend_steps: 3
+    handle_sides: 10
+    handle_keepout: 0.300     # no damage site this close to the handle
+    handle_fade: [0.100, 0.240]

@@ -1,0 +1,120 @@
+{
+ "judge": "opus",
+ "model": "claude-opus-5-5",
+ "id": "98dffb",
+ "seconds": 6.5,
+ "cost_usd": 0.0359834,
+ "reply": {
+  "duration_api_ms": 5530,
+  "stop_reason": "end_turn",
+  "session_id": "74cb374f-ed00-4dea-a198-e005f262f765",
+  "total_cost_usd": 0.0359834,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3269,
+   "cache_read_input_tokens": 6577,
+   "output_tokens": 425,
+   "output_tokens_details": {
+    "thinking_tokens": 208
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3269,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 350,
+     "cache_read_input_tokens": 3845,
+     "cache_creation_input_tokens": 2156,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2156
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 4,
+    "outputTokens": 425,
+    "cacheReadInputTokens": 6577,
+    "cacheCreationInputTokens": 3269,
+    "webSearchRequests": 0,
+    "costUSD": 0.0359834,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 208,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3269,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"98dffb\", \"scores\": {\"up_close\": 5, \"silhouette\": 4, \"materials\": 4, \"damage\": 4, \"game_ready\": 4}, \"weakest\": \"Rust and paint-loss look like flat, flatly lit decal patches. The 'tears' are clean cutouts with no bent metal or panel thickness, and the wheel sits oddly outside the arch and overlaps the fender skirt.\"}",
+  "ttft_ms": 1263,
+  "type": "result",
+  "duration_ms": 5817,
+  "uuid": "48ff2506-caa5-4523-a065-586403ee99fd",
+  "ttft_stream_ms": 867,
+  "time_to_request_ms": 271,
+  "first_content_frame_ms": 867,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 5,
+   "silhouette": 4,
+   "materials": 4,
+   "damage": 4,
+   "game_ready": 4
+  },
+  "weakest": "Rust and paint-loss look like flat, flatly lit decal patches. The 'tears' are clean cutouts with no bent metal or panel thickness, and the wheel sits oddly outside the arch and overlaps the fender skirt."
+ }
+}

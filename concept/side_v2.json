@@ -1,0 +1,26 @@
+{
+  "created": 1796809574,
+  "background": "opaque",
+  "model": "gpt-image-2-2026-04-21",
+  "output_format": "png",
+  "quality": "high",
+  "safety_identifier": null,
+  "size": "1536x1024",
+  "usage": {
+    "input_tokens": 1846,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 310
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 7334
+  },
+  "source": "render\\blockout_side.png",
+  "prompt": "Edit this image. It is a flat orthographic side elevation of a grey blockout of a double-cab pickup truck, nose on the left. Turn it into detailed concept art of a rugged, fictional post-apocalyptic 4x4 double-cab pickup: bolted and welded scrap-metal armour plates over the doors and bed sides, a roof rack loaded with a spare wheel and jerrycans, a heavy welded bull bar on the front, rust streaks, faded and chipped paint.\n\nSTRICT GEOMETRY. The grey shapes are exact measurements; paint over them, do not resize them:\n- Wheels: the two grey discs are the exact outer edge of the tyres. Each tyre's outer diameter must equal the grey disc's diameter, with the same centre. Do not enlarge the tyres and do not use oversized off-road tyres; use ordinary all-terrain tyres that fill the grey discs exactly. The bottoms of both tyres touch the same ground line as the grey discs.\n- Keep the wheelbase (distance between wheel centres) exactly as in the input.\n- The top of the roof (not counting the roof rack) is exactly at the top of the grey cab. The body starts and ends where the grey body does; only the bull bar may extend past the front.\n- Same camera: flat orthographic side view, same scale and framing as the input, no perspective.\n\nPlain white background, no ground, no shadow, no scenery, no text, no logos or badges of real car brands.",
+  "cost_usd": 0.178478,
+  "revised_prompt": null
+}

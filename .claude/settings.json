@@ -1,0 +1,12 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": ["mcp__blender", "WebSearch", "WebFetch", "Bash(python:*)", "Bash(git:*)", "Bash(ls:*)", "Bash(mkdir:*)", "Bash(curl:*)", "Bash(ffmpeg:*)", "Bash(ffprobe:*)"],
+    "deny": ["Read(.env*)", "Edit(.env*)", "Read(**/.env*)", "Read(//d/YouTube_AI/**)", "Read(//e/**)",
+             "Read(**/*.pem)", "Read(**/*.key)", "Read(**/*.pfx)", "Read(**/*.p12)", "Read(**/credentials*.json)", "Read(**/*secret*)",
+             "Read(~/.ssh/**)", "Read(~/.secrets/**)", "Read(~/.private/**)", "Read(~/.aws/**)", "Read(~/.config/gh/**)",
+             "Read(~/.claude/**)", "Read(~/tools/blenderlab/**)",
+             "Bash(cat:*)", "Bash(type:*)", "Bash(env:*)", "Bash(printenv:*)", "Bash(set)"]
+  },
+  "env": { "DISABLE_AUTOUPDATER": "1" }
+}

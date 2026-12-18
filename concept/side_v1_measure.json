@@ -1,0 +1,91 @@
+{
+  "concept": "concept\\side_v1.png",
+  "overlay": "concept\\side_v1_measured.png",
+  "wheels_px_[x,y,r]": [
+    [
+      370.1,
+      642.6,
+      115.7
+    ],
+    [
+      1152.6,
+      641.6,
+      115.5
+    ]
+  ],
+  "wheel_fit_points": [
+    150,
+    122
+  ],
+  "roof_method": "edge above windows",
+  "roof_y_px": 291.0,
+  "method_check_blockout_[measured,exact]": {
+    "overall_length_px": [
+      1336.0,
+      1335.6521301269531
+    ],
+    "cab_height_px": [
+      465.61376953125,
+      465.22711181640625
+    ],
+    "wheel_diameter_px": [
+      195.34699609437303,
+      196.34585571289062
+    ],
+    "wheelbase_px": [
+      795.3937832706154,
+      795.3883209228516
+    ]
+  },
+  "table": {
+    "wheel_diameter_px": {
+      "blockout": 196.3459,
+      "concept": 231.2047,
+      "drift_pct": 17.75,
+      "over_limit": true
+    },
+    "wheelbase_px": {
+      "blockout": 795.3883,
+      "concept": 782.4725,
+      "drift_pct": -1.62,
+      "over_limit": false
+    },
+    "overall_length_px": {
+      "blockout": 1336.0,
+      "concept": 1376.0,
+      "drift_pct": 2.99,
+      "over_limit": false
+    },
+    "cab_height_px": {
+      "blockout": 465.6138,
+      "concept": 466.6946,
+      "drift_pct": 0.23,
+      "over_limit": false
+    },
+    "rack_top_px": {
+      "blockout": 465.6138,
+      "concept": 560.6946,
+      "drift_pct": 20.42,
+      "over_limit": false
+    },
+    "wheel_diameter / wheelbase": {
+      "blockout": 0.2469,
+      "concept": 0.2955,
+      "drift_pct": 19.7,
+      "over_limit": true
+    },
+    "wheelbase / overall_length": {
+      "blockout": 0.5954,
+      "concept": 0.5687,
+      "drift_pct": -4.48,
+      "over_limit": false
+    },
+    "cab_height / overall_length": {
+      "blockout": 0.3485,
+      "concept": 0.3392,
+      "drift_pct": -2.68,
+      "over_limit": false
+    }
+  },
+  "any_over_limit": true
+}

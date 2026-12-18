@@ -1,0 +1,120 @@
+{
+ "judge": "fable",
+ "model": "claude-fable-5-2",
+ "id": "t4pj48",
+ "seconds": 3.8,
+ "cost_usd": 0.062451,
+ "reply": {
+  "duration_api_ms": 2739,
+  "stop_reason": "end_turn",
+  "session_id": "2a918baa-e756-424f-8807-ccfef05a3d80",
+  "total_cost_usd": 0.062451,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3275,
+   "cache_read_input_tokens": 9295,
+   "output_tokens": 204,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3275,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 127,
+     "cache_read_input_tokens": 5205,
+     "cache_creation_input_tokens": 2160,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2160
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-fable-5-2": {
+    "inputTokens": 4,
+    "outputTokens": 204,
+    "cacheReadInputTokens": 9295,
+    "cacheCreationInputTokens": 3275,
+    "webSearchRequests": 0,
+    "costUSD": 0.062451,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3275,
+    "canonicalModel": "claude-fable-5-2",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"t4pj48\", \"scores\": {\"up_close\": 5, \"silhouette\": 5, \"materials\": 5, \"damage\": 3, \"game_ready\": 4}, \"weakest\": \"Wheel sits oddly in the arch with the tyre appearing to clip the fender lip, and body panels are flat slabs with painted-on rust patches and no real dents or panel deformation.\"}",
+  "ttft_ms": 1282,
+  "type": "result",
+  "duration_ms": 2964,
+  "uuid": "9ebafcfa-97f3-4f0b-aed8-6d063d941c1d",
+  "ttft_stream_ms": 840,
+  "time_to_request_ms": 206,
+  "first_content_frame_ms": 840,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 5,
+   "silhouette": 5,
+   "materials": 5,
+   "damage": 3,
+   "game_ready": 4
+  },
+  "weakest": "Wheel sits oddly in the arch with the tyre appearing to clip the fender lip, and body panels are flat slabs with painted-on rust patches and no real dents or panel deformation."
+ }
+}

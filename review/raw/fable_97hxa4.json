@@ -1,0 +1,120 @@
+{
+ "judge": "fable",
+ "model": "claude-fable-5-2",
+ "id": "97hxa4",
+ "seconds": 3.8,
+ "cost_usd": 0.0625388,
+ "reply": {
+  "duration_api_ms": 2712,
+  "stop_reason": "end_turn",
+  "session_id": "fe3b18bd-1888-4f31-99a1-7eaf366a176f",
+  "total_cost_usd": 0.0625388,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3268,
+   "cache_read_input_tokens": 9294,
+   "output_tokens": 209,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3268,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 134,
+     "cache_read_input_tokens": 5204,
+     "cache_creation_input_tokens": 2154,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2154
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-fable-5-2": {
+    "inputTokens": 4,
+    "outputTokens": 209,
+    "cacheReadInputTokens": 9294,
+    "cacheCreationInputTokens": 3268,
+    "webSearchRequests": 0,
+    "costUSD": 0.0625388,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 3268,
+    "canonicalModel": "claude-fable-5-2",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"id\": \"97hxa4\", \"scores\": {\"up_close\": 4, \"silhouette\": 4, \"materials\": 5, \"damage\": 4, \"game_ready\": 3}, \"weakest\": \"No wheels or tyres visible from the rear and the bumper appears to float below the body; tailgate holes are crude polygonal cut-outs and the cracked glass reads as a flat Voronoi line pattern.\"}",
+  "ttft_ms": 1213,
+  "type": "result",
+  "duration_ms": 2936,
+  "uuid": "40ae2293-6e7a-4454-836d-1f3695292522",
+  "ttft_stream_ms": 772,
+  "time_to_request_ms": 200,
+  "first_content_frame_ms": 772,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-06T17:31:01.766Z"
+ },
+ "stdout_tail": null,
+ "parsed": {
+  "scores": {
+   "up_close": 4,
+   "silhouette": 4,
+   "materials": 5,
+   "damage": 4,
+   "game_ready": 3
+  },
+  "weakest": "No wheels or tyres visible from the rear and the bumper appears to float below the body; tailgate holes are crude polygonal cut-outs and the cracked glass reads as a flat Voronoi line pattern."
+ }
+}

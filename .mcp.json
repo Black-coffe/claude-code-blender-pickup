@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "C:/blender-mcp/Scripts/blender-mcp.exe",
+      "args": []
+    }
+  }
+}
